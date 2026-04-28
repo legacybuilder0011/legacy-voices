@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pluto</title>
+<style>
+  *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+  html,body {
+    width:100%; height:100%; overflow:hidden;
+    background: radial-gradient(ellipse at center, #060a14 0%, #000 70%);
+    font-family:-apple-system,system-ui,"Helvetica Neue",sans-serif;
+    color:#cfe8ff; user-select:none; cursor:default;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #stage { position:fixed; inset:0; display:grid; place-items:center; }
+  #core  { position:absolute; inset:0; pointer-events:none; }
+
+  .ring {
+    position:absolute; top:50%; left:50%;
+    border-radius:50%; border:1px solid rgba(120,200,255,0.10);
+    transform:translate(-50%,-50%);
+    pointer-events:none; will-change:transform,opacity,border-color;
+    transition: border-color 600ms ease, opacity 600ms ease;
+  }
+  .ring.r1 { width:30vmin; height:30vmin; animation: spin 60s linear infinite; }
+  .ring.r2 { width:46vmin; height:46vmin; animation: spin 110s linear infinite reverse;
+             border-style:dashed; border-color:rgba(120,200,255,0.06); }
+  .ring.r3 { width:64vmin; height:64vmin; animation: spin 180s linear infinite;
+             border-color:rgba(120,200,255,0.04); }
+  .ring.arc {
+    border-color:transparent;
+    border-top-color:rgba(140,210,255,0.22);
+    border-right-color:rgba(140,210,255,0.06);
+  }
+  @keyframes spin { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+  body[data-state="thinking"] .ring.r1 { animation-duration:8s; }
+  body[data-state="thinking"] .ring.r2 { animation-duration:14s; }
+  body[data-state="thinking"] .ring.r3 { animation-duration:22s; }
+  body[data-state="speaking"] .ring.arc { border-top-color:rgba(200,240,255,0.45); }
+  body[data-state="error"]    .ring.arc { border-top-color:rgba(255,90,100,0.45); }
+
+  /* Hidden overlays --- the only place text lives */
+  .sheet {
+    position:fixed; inset:0;
+    background:rgba(2,4,8,0.78);
+    -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+    color:#cfe8ff; padding:8vmin;
+    opacity:0; pointer-events:none;
+    transition: opacity 220ms ease, transform 220ms ease;
+    transform: translateY(8px);
+    overflow:auto; font-size:14px; line-height:1.55;
+  }
+  .sheet.open { opacity:1; pointer-events:auto; transform:translateY(0); }
+  .sheet h2 {
+    font-size:11px; letter-spacing:0.28em; text-transform:uppercase;
+    opacity:0.5; margin-bottom:1.6em; font-weight:500;
+  }
+  .sheet label {
+    display:block; margin:1em 0 0.25em;
+    font-size:10px; letter-spacing:0.2em; text-transform:uppercase; opacity:0.55;
+  }
+  .sheet input, .sheet select {
+    width:100%; max-width:520px; background:transparent; border:none;
+    border-bottom:1px solid rgba(120,200,255,0.22);
+    color:#cfe8ff; font:inherit; padding:6px 0; outline:none;
+  }
+  .sheet input:focus, .sheet select:focus { border-bottom-color:rgba(140,220,255,0.6); }
+  #history .turn { margin-bottom:1.4em; opacity:0.85; max-width:680px; }
+  #history .who { font-size:10px; letter-spacing:0.22em; text-transform:uppercase; opacity:0.45; margin-bottom:4px; }
+</style>
+</head>
+<body data-state="idle">
+  <div id="stage" aria-hidden="true">
+    <div class="ring r3 arc"></div>
+    <div class="ring r2"></div>
+    <div class="ring r1 arc"></div>
+    <canvas id="core"></canvas>
+  </div>
+
+  <aside id="panel" class="sheet" role="dialog" aria-label="Pluto settings">
+    <h2>Pluto</h2>
+    <label>OpenAI key</label>     <input id="cfg-openai"     type="password" autocomplete="off">
+    <label>Anthropic key</label>  <input id="cfg-anthropic"  type="password" autocomplete="off">
+    <label>Deepgram key</label>   <input id="cfg-deepgram"   type="password" autocomplete="off">
+    <label>ElevenLabs key</label> <input id="cfg-elevenlabs" type="password" autocomplete="off">
+    <label>Voice</label>          <select id="cfg-voice"></select>
+    <label>Model</label>          <select id="cfg-model"></select>
+  </aside>
+
+  <aside id="history" class="sheet" role="dialog" aria-label="Conversation history"></aside>
+
+<script>
+(() => {
+  const cv     = document.getElementById('core');
+  const ctx    = cv.getContext('2d');
+  const panel  = document.getElementById('panel');
+  const hist   = document.getElementById('history');
+  const DPR    = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0;
+
+  const resize = () => {
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  };
+  resize(); window.addEventListener('resize', resize);
+
+  // ---------- State ----------
+  const STATES = ['idle','listening','thinking','speaking','error'];
+  const state = {
+    name: 'idle',
+    progress: 1,
+    amp: 0, fakeAmp: 0,
+    freq: new Uint8Array(64),
+    muted: false, vision: false,
+    rippleT: 0, errorT: 0,
+    sparks: [],
+  };
+
+  const setState = (next) => {
+    if (!STATES.includes(next) || state.name === next) return;
+    state.name = next;
+    state.progress = 0;
+    document.body.dataset.state = next;
+    if (next === 'thinking') seedSparks();
+    if (next === 'error')    state.errorT = performance.now();
+  };
+
+  const seedSparks = () => {
+    state.sparks = [];
+    for (let i = 0; i < 14; i++) state.sparks.push({
+      a: Math.random() * Math.PI * 2,
+      r: 60 + Math.random() * 70,
+      s: 0.3 + Math.random() * 0.6,
+      o: 0.4 + Math.random() * 0.5,
+    });
+  };
+
+  // ---------- Audio analyser hook ----------
+  let analyser = null;
+  const attachAnalyser = (n) => { analyser = n || null; };
+  const readAmp = () => {
+    if (!analyser) return state.fakeAmp;
+    if (analyser.frequencyBinCount !== state.freq.length)
+      state.freq = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(state.freq);
+    let sum = 0;
+    for (let i = 0; i < state.freq.length; i++) sum += state.freq[i];
+    return Math.min(1, (sum / state.freq.length) / 140);
+  };
+
+  // Public API for the desktop shell to drive the UI
+  window.pluto = {
+    setState,
+    attachAnalyser,
+    setVision: (on) => { state.vision = !!on; },
+    setMuted:  (m)  => { state.muted = !!m; },
+    pushHistory: (who, text) => {
+      const div = document.createElement('div');
+      div.className = 'turn';
+      const w = document.createElement('div'); w.className = 'who'; w.textContent = who;
+      const t = document.createElement('div'); t.textContent = text;
+      div.append(w, t); hist.prepend(div);
+    },
+    flashError: () => {
+      setState('error');
+      setTimeout(() => { if (state.name === 'error') setState('idle'); }, 1200);
+    },
+  };
+
+  // ---------- Render loop ----------
+  let last = performance.now();
+  const frame = (t) => {
+    const dt = Math.min(50, t - last) / 1000; last = t;
+    state.progress = Math.min(1, state.progress + dt / 0.3);
+    state.rippleT += dt;
+
+    // Synthesize amp when no analyser is attached, only in audio states
+    if (!analyser && (state.name === 'listening' || state.name === 'speaking')) {
+      const k = (Math.sin(t/220) * 0.5 + Math.sin(t/137) * 0.3 + 0.6) * 0.5;
+      state.fakeAmp += (Math.max(0, k) - state.fakeAmp) * Math.min(1, dt * 8);
+    } else state.fakeAmp += (0 - state.fakeAmp) * Math.min(1, dt * 6);
+
+    const target = readAmp();
+    state.amp += (target - state.amp) * Math.min(1, dt * 12);
+
+    ctx.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2, base = Math.min(W, H), baseR = base * 0.06;
+    const breathe = 0.97 + 0.03 * Math.sin(t / 2000 * Math.PI);
+
+    let radius = baseR * breathe;
+    let glowR  = baseR * 3.0;
+    let color  = [110, 210, 255];
+    let glow   = 0.55, coreA = 0.92;
+
+    switch (state.name) {
+      case 'listening':
+        radius = baseR * (1 + state.amp * 0.45);
+        glowR  = baseR * (3.2 + state.amp * 1.6);
+        color  = [185, 240, 255]; glow = 0.72;
+        break;
+      case 'thinking':
+        radius = baseR * (0.88 + 0.05 * Math.sin(t / 280));
+        glowR  = baseR * 2.4; color = [120, 180, 255];
+        glow = 0.40; coreA = 0.72;
+        break;
+      case 'speaking':
+        radius = baseR * (1.05 + state.amp * 0.6);
+        glowR  = baseR * (3.8 + state.amp * 2.2);
+        color  = [205, 245, 255]; glow = 0.88; coreA = 1.0;
+        break;
+      case 'error': {
+        const k = Math.max(0, 1 - (t - state.errorT) / 1200);
+        color = [255, 80, 90]; glow = 0.25 + 0.45 * k;
+        radius = baseR * 0.95; glowR = baseR * (2.4 + k);
+        break;
+      }
+    }
+    if (state.muted) { coreA *= 0.5; glow *= 0.5; }
+
+    // Outer halo
+    const halo = ctx.createRadialGradient(cx, cy, radius * 0.4, cx, cy, glowR);
+    halo.addColorStop(0,    `rgba(${color.join(',')},${glow})`);
+    halo.addColorStop(0.45, `rgba(${color.join(',')},${glow * 0.25})`);
+    halo.addColorStop(1,    'rgba(0,8,24,0)');
+    ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
+
+    // Ripples (thinking + speaking)
+    if (state.name === 'thinking' || state.name === 'speaking') {
+      const speed = state.name === 'thinking' ? 0.65 : 0.45;
+      for (let i = 0; i < 3; i++) {
+        const phase = (state.rippleT * speed + i / 3) % 1;
+        const rr = baseR + phase * baseR * 6;
+        ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${color.join(',')},${(1 - phase) * 0.18})`;
+        ctx.lineWidth = 1.2; ctx.stroke();
+      }
+    }
+
+    // Sparks (thinking)
+    if (state.name === 'thinking') {
+      for (const p of state.sparks) {
+        p.a += dt * p.s * 1.6;
+        const x = cx + Math.cos(p.a) * p.r;
+        const y = cy + Math.sin(p.a) * p.r;
+        ctx.beginPath(); ctx.arc(x, y, 1.4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(180,220,255,${p.o})`; ctx.fill();
+      }
+    }
+
+    // Live waveform (listening)
+    if (state.name === 'listening' && analyser) {
+      const N = state.freq.length;
+      const ringR = baseR * 4.2;
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const a = (i / N) * Math.PI * 2;
+        const v = state.freq[i] / 255;
+        const r = ringR + v * baseR * 0.9;
+        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = `rgba(${color.join(',')},0.55)`;
+      ctx.lineWidth = 1.4; ctx.stroke();
+    }
+
+    // Core orb
+    const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+    core.addColorStop(0,   `rgba(255,255,255,${coreA})`);
+    core.addColorStop(0.5, `rgba(${color.join(',')},${coreA * 0.9})`);
+    core.addColorStop(1,   `rgba(${color.join(',')},0)`);
+    ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fill();
+
+    // Vision iris (subtle aperture inside the core)
+    if (state.vision) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, radius * 0.45, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = 'rgba(0,0,0,0.65)';
+      ctx.beginPath(); ctx.arc(cx, cy, radius * 0.18, 0, Math.PI * 2); ctx.fill();
+    }
+
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  // ---------- Gestures ----------
+  let down = null, longPress = null, lastTap = 0, pendingTap = null;
+  const COREPX = () => Math.min(W, H) * 0.10;
+
+  const ptr = (e) => {
+    const p = e.changedTouches ? e.changedTouches[0] : e;
+    return { x: p.clientX, y: p.clientY };
+  };
+
+  const onDown = (e) => {
+    const p = ptr(e);
+    down = { x: p.x, y: p.y, t: performance.now() };
+    longPress = setTimeout(() => {
+      longPress = null;
+      panel.classList.toggle('open');
+    }, 600);
+  };
+
+  const onUp = (e) => {
+    if (!down) return;
+    const p = ptr(e);
+    const dx = p.x - down.x, dy = p.y - down.y;
+    const dist2 = dx*dx + dy*dy, dt = performance.now() - down.t;
+    const wasLong = !longPress;
+    if (longPress) { clearTimeout(longPress); longPress = null; }
+    down = null;
+    if (wasLong) return;                                  // long-press already opened panel
+
+    // Swipe up -> history
+    if (dy < -80 && Math.abs(dx) < 80) { hist.classList.toggle('open'); return; }
+    if (dist2 > 64 || dt > 400) return;                    // not a tap
+
+    const cx = W/2, cy = H/2;
+    const inCore = Math.hypot(p.x - cx, p.y - cy) < COREPX();
+    const now = performance.now();
+
+    if (now - lastTap < 320) {                             // double tap
+      if (pendingTap) { clearTimeout(pendingTap); pendingTap = null; }
+      if (inCore) window.dispatchEvent(new CustomEvent('pluto:manual-wake'));
+      lastTap = 0; return;
+    }
+    lastTap = now;
+    pendingTap = setTimeout(() => {                        // single tap = mute toggle
+      pendingTap = null;
+      state.muted = !state.muted;
+      window.dispatchEvent(new CustomEvent('pluto:mute', { detail: state.muted }));
+    }, 330);
+  };
+
+  document.addEventListener('mousedown',  onDown);
+  document.addEventListener('mouseup',    onUp);
+  document.addEventListener('touchstart', onDown, { passive: true });
+  document.addEventListener('touchend',   onUp);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { panel.classList.remove('open'); hist.classList.remove('open'); }
+    // Preview shortcuts (browser standalone): 1 idle, 2 listening, 3 thinking, 4 speaking, 5 vision, 6 error
+    if (e.key === '1') setState('idle');
+    if (e.key === '2') setState('listening');
+    if (e.key === '3') setState('thinking');
+    if (e.key === '4') setState('speaking');
+    if (e.key === '5') state.vision = !state.vision;
+    if (e.key === '6') window.pluto.flashError();
+  });
+})();
+</script>
+</body>
+</html>
