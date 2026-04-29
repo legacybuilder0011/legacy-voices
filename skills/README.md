@@ -1,0 +1,1193 @@
+# Unified Claude Code Agent Skills
+
+A consolidated collection of **1126 Claude Code Agent Skills**, imported from
+upstream community and official sources, with attribution and original LICENSE
+preserved per skill.
+
+## Collections
+
+| Collection | Skills | Source |
+| --- | --: | --- |
+| [Anthropic Official Skills](./anthropic/) | 17 | [https://github.com/anthropics/skills](https://github.com/anthropics/skills) |
+| [obra/superpowers](./superpowers/) | 14 | [https://github.com/obra/superpowers](https://github.com/obra/superpowers) |
+| [Composio Top-Level Skills](./composio/) | 28 | [https://github.com/ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) |
+| [Composio SaaS Automation Skills](./composio-saas/) | 832 | [https://github.com/ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) |
+| [K-Dense-AI Scientific Skills](./scientific/) | 134 | [https://github.com/K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) |
+| [Trail of Bits Security Skills](./trailofbits/) | 72 | [https://github.com/trailofbits/skills](https://github.com/trailofbits/skills) |
+| [Expo Skills](./expo/) | 13 | [https://github.com/expo/skills](https://github.com/expo/skills) |
+| [HashiCorp Agent Skills](./hashicorp/) | 16 | [https://github.com/hashicorp/agent-skills](https://github.com/hashicorp/agent-skills) |
+
+## How to use a skill
+
+Each skill lives at `skills/<collection>/<skill-name>/` with a `SKILL.md`
+manifest, supporting files, a `LICENSE` from upstream, and a `SOURCE.md`
+with attribution. Point Claude Code or your agent runtime at any skill
+directory you want to load.
+
+## Index by collection
+
+### Anthropic Official Skills (17)
+
+_See [`./anthropic/`](./anthropic/) — [upstream](https://github.com/anthropics/skills)_
+
+- [`algorithmic-art`](./anthropic/algorithmic-art/) — Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or...
+- [`brand-guidelines`](./anthropic/brand-guidelines/) — Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting...
+- [`canvas-design`](./anthropic/canvas-design/) — Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create ori...
+- [`claude-api`](./anthropic/claude-api/) — Build, debug, and optimize Claude API / Anthropic SDK apps. Apps built with this skill should include prompt caching. Also handles migrating existing Claude API code between Claude model versions (4.5...
+- [`doc-coauthoring`](./anthropic/doc-coauthoring/) — Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This wor...
+- [`docx`](./anthropic/docx/) — Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', or requests to produce...
+- [`frontend-design`](./anthropic/frontend-design/) — Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples inclu...
+- [`internal-comms`](./anthropic/internal-comms/) — A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal com...
+- [`mcp-builder`](./anthropic/mcp-builder/) — Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate externa...
+- [`pdf`](./anthropic/pdf/) — Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rota...
+- [`pptx`](./anthropic/pptx/) — Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from a...
+- [`skill-creator`](./anthropic/skill-creator/) — Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill...
+- [`slack-gif-creator`](./anthropic/slack-gif-creator/) — Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like "make me a G...
+- [`theme-factory`](./anthropic/theme-factory/) — Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact t...
+- [`web-artifacts-builder`](./anthropic/web-artifacts-builder/) — Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state manag...
+- [`webapp-testing`](./anthropic/webapp-testing/) — Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser l...
+- [`xlsx`](./anthropic/xlsx/) — Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv, or .tsv file (e.g., add...
+
+### obra/superpowers (14)
+
+_See [`./superpowers/`](./superpowers/) — [upstream](https://github.com/obra/superpowers)_
+
+- [`brainstorming`](./superpowers/brainstorming/) — You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.
+- [`dispatching-parallel-agents`](./superpowers/dispatching-parallel-agents/) — Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
+- [`executing-plans`](./superpowers/executing-plans/) — Use when you have a written implementation plan to execute in a separate session with review checkpoints
+- [`finishing-a-development-branch`](./superpowers/finishing-a-development-branch/) — Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup
+- [`receiving-code-review`](./superpowers/receiving-code-review/) — Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative...
+- [`requesting-code-review`](./superpowers/requesting-code-review/) — Use when completing tasks, implementing major features, or before merging to verify work meets requirements
+- [`subagent-driven-development`](./superpowers/subagent-driven-development/) — Use when executing implementation plans with independent tasks in the current session
+- [`systematic-debugging`](./superpowers/systematic-debugging/) — Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+- [`test-driven-development`](./superpowers/test-driven-development/) — Use when implementing any feature or bugfix, before writing implementation code
+- [`using-git-worktrees`](./superpowers/using-git-worktrees/) — Use when starting feature work that needs isolation from current workspace or before executing implementation plans - creates isolated git worktrees with smart directory selection and safety verificat...
+- [`using-superpowers`](./superpowers/using-superpowers/) — Use when starting any conversation - establishes how to find and use skills, requiring Skill tool invocation before ANY response including clarifying questions
+- [`verification-before-completion`](./superpowers/verification-before-completion/) — Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence...
+- [`writing-plans`](./superpowers/writing-plans/) — Use when you have a spec or requirements for a multi-step task, before touching code
+- [`writing-skills`](./superpowers/writing-skills/) — Use when creating new skills, editing existing skills, or verifying skills work before deployment
+
+### Composio Top-Level Skills (28)
+
+_See [`./composio/`](./composio/) — [upstream](https://github.com/ComposioHQ/awesome-claude-skills)_
+
+- [`artifacts-builder`](./composio/artifacts-builder/) — Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state manag...
+- [`brand-guidelines`](./composio/brand-guidelines/) — Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting...
+- [`canvas-design`](./composio/canvas-design/) — Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create ori...
+- [`changelog-generator`](./composio/changelog-generator/) — Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear, customer-friendly release notes. Turns h...
+- [`competitive-ads-extractor`](./composio/competitive-ads-extractor/) — Extracts and analyzes competitors' ads from ad libraries (Facebook, LinkedIn, etc.) to understand what messaging, problems, and creative approaches are working. Helps inspire and improve your own ad c...
+- [`connect`](./composio/connect/) — Connect Claude to any app. Send emails, create issues, post messages, update databases - take real actions across Gmail, Slack, GitHub, Notion, and 1000+ services.
+- [`connect-apps`](./composio/connect-apps/) — Connect Claude to external apps like Gmail, Slack, GitHub. Use this skill when the user wants to send emails, create issues, post messages, or take actions in external services.
+- [`content-research-writer`](./composio/content-research-writer/) — Assists in writing high-quality content by conducting research, adding citations, improving hooks, iterating on outlines, and providing real-time feedback on each section. Transforms your writing proc...
+- [`developer-growth-analysis`](./composio/developer-growth-analysis/) — Analyzes your recent Claude Code chat history to identify coding patterns, development gaps, and areas for improvement, curates relevant learning resources from HackerNews, and automatically sends a p...
+- [`domain-name-brainstormer`](./composio/domain-name-brainstormer/) — Generates creative domain name ideas for your project and checks availability across multiple TLDs (.com, .io, .dev, .ai, etc.). Saves hours of brainstorming and manual checking.
+- [`file-organizer`](./composio/file-organizer/) — Intelligently organizes your files and folders across your computer by understanding context, finding duplicates, suggesting better structures, and automating cleanup tasks. Reduces cognitive load and...
+- [`image-enhancer`](./composio/image-enhancer/) — Improves the quality of images, especially screenshots, by enhancing resolution, sharpness, and clarity. Perfect for preparing images for presentations, documentation, or social media posts.
+- [`internal-comms`](./composio/internal-comms/) — A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal com...
+- [`invoice-organizer`](./composio/invoice-organizer/) — Automatically organizes invoices and receipts for tax preparation by reading messy files, extracting key information, renaming them consistently, and sorting them into logical folders. Turns hours of...
+- [`langsmith-fetch`](./composio/langsmith-fetch/) — Debug LangChain and LangGraph agents by fetching execution traces from LangSmith Studio. Use when debugging agent behavior, investigating errors, analyzing tool calls, checking memory operations, or e...
+- [`lead-research-assistant`](./composio/lead-research-assistant/) — Identifies high-quality leads for your product or service by analyzing your business, searching for target companies, and providing actionable contact strategies. Perfect for sales, business developme...
+- [`mcp-builder`](./composio/mcp-builder/) — Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate externa...
+- [`meeting-insights-analyzer`](./composio/meeting-insights-analyzer/) — Analyzes meeting transcripts and recordings to uncover behavioral patterns, communication insights, and actionable feedback. Identifies when you avoid conflict, use filler words, dominate conversation...
+- [`raffle-winner-picker`](./composio/raffle-winner-picker/) — Picks random winners from lists, spreadsheets, or Google Sheets for giveaways, raffles, and contests. Ensures fair, unbiased selection with transparency.
+- [`skill-creator`](./composio/skill-creator/) — Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with specialized knowledge, workfl...
+- [`skill-share`](./composio/skill-share/) — A skill that creates new Claude skills and automatically shares them on Slack using Rube for seamless team collaboration and skill discovery.
+- [`slack-gif-creator`](./composio/slack-gif-creator/) — Toolkit for creating animated GIFs optimized for Slack, with validators for size constraints and composable animation primitives. This skill applies when users request animated GIFs or emoji animation...
+- [`tailored-resume-generator`](./composio/tailored-resume-generator/) — Analyzes job descriptions and generates tailored resumes that highlight relevant experience, skills, and achievements to maximize interview chances
+- [`template-skill`](./composio/template-skill/) — Replace with description of the skill and when Claude should use it.
+- [`theme-factory`](./composio/theme-factory/) — Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact t...
+- [`twitter-algorithm-optimizer`](./composio/twitter-algorithm-optimizer/) — Analyze and optimize tweets for maximum reach using Twitter's open-source algorithm insights. Rewrite and edit user tweets to improve engagement and visibility based on how the recommendation system r...
+- [`webapp-testing`](./composio/webapp-testing/) — Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser l...
+- [`youtube-downloader`](./composio/youtube-downloader/) — Download YouTube videos with customizable quality and format options. Use this skill when the user asks to download, save, or grab YouTube videos. Supports various quality settings (best, 1080p, 720p,...
+
+### Composio SaaS Automation Skills (832)
+
+_See [`./composio-saas/`](./composio-saas/) — [upstream](https://github.com/ComposioHQ/awesome-claude-skills)_
+
+- [`21risk-automation`](./composio-saas/21risk-automation/) — Automate 21risk tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`2chat-automation`](./composio-saas/2chat-automation/) — Automate 2chat tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ably-automation`](./composio-saas/ably-automation/) — Automate Ably tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`abstract-automation`](./composio-saas/abstract-automation/) — Automate Abstract tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`abuselpdb-automation`](./composio-saas/abuselpdb-automation/) — Automate Abuselpdb tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`abyssale-automation`](./composio-saas/abyssale-automation/) — Automate Abyssale tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`accelo-automation`](./composio-saas/accelo-automation/) — Automate Accelo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`accredible-certificates-automation`](./composio-saas/accredible-certificates-automation/) — Automate Accredible Certificates tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`acculynx-automation`](./composio-saas/acculynx-automation/) — Automate Acculynx tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`active-campaign-automation`](./composio-saas/active-campaign-automation/) — Automate ActiveCampaign tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`addresszen-automation`](./composio-saas/addresszen-automation/) — Automate Addresszen tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`adobe-automation`](./composio-saas/adobe-automation/) — Automate Adobe tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`adrapid-automation`](./composio-saas/adrapid-automation/) — Automate Adrapid tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`adyntel-automation`](./composio-saas/adyntel-automation/) — Automate Adyntel tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`aero-workflow-automation`](./composio-saas/aero-workflow-automation/) — Automate Aero Workflow tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`aeroleads-automation`](./composio-saas/aeroleads-automation/) — Automate Aeroleads tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`affinda-automation`](./composio-saas/affinda-automation/) — Automate Affinda tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`affinity-automation`](./composio-saas/affinity-automation/) — Automate Affinity tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`agencyzoom-automation`](./composio-saas/agencyzoom-automation/) — Automate Agencyzoom tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`agent-mail-automation`](./composio-saas/agent-mail-automation/) — Automate Agent Mail tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`agentql-automation`](./composio-saas/agentql-automation/) — Automate Agentql tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`agenty-automation`](./composio-saas/agenty-automation/) — Automate Agenty tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`agiled-automation`](./composio-saas/agiled-automation/) — Automate Agiled tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`agility-cms-automation`](./composio-saas/agility-cms-automation/) — Automate Agility CMS tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ahrefs-automation`](./composio-saas/ahrefs-automation/) — Automate SEO research with Ahrefs -- analyze backlink profiles, research keywords, track domain metrics history, audit organic rankings, and perform batch URL analysis through the Composio Ahrefs inte...
+- [`ai-ml-api-automation`](./composio-saas/ai-ml-api-automation/) — Automate AI ML API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`aivoov-automation`](./composio-saas/aivoov-automation/) — Automate Aivoov tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`alchemy-automation`](./composio-saas/alchemy-automation/) — Automate Alchemy tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`algodocs-automation`](./composio-saas/algodocs-automation/) — Automate Algodocs tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`algolia-automation`](./composio-saas/algolia-automation/) — Automate Algolia tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`all-images-ai-automation`](./composio-saas/all-images-ai-automation/) — Automate All Images AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`alpha-vantage-automation`](./composio-saas/alpha-vantage-automation/) — Automate Alpha Vantage tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`altoviz-automation`](./composio-saas/altoviz-automation/) — Automate Altoviz tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`alttext-ai-automation`](./composio-saas/alttext-ai-automation/) — Automate Alttext AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`amara-automation`](./composio-saas/amara-automation/) — Automate Amara tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`amazon-automation`](./composio-saas/amazon-automation/) — Automate Amazon tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ambee-automation`](./composio-saas/ambee-automation/) — Automate Ambee tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ambient-weather-automation`](./composio-saas/ambient-weather-automation/) — Automate Ambient Weather tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`amcards-automation`](./composio-saas/amcards-automation/) — Automate Amcards tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`anchor-browser-automation`](./composio-saas/anchor-browser-automation/) — Automate Anchor Browser tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`anonyflow-automation`](./composio-saas/anonyflow-automation/) — Automate Anonyflow tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`anthropic-administrator-automation`](./composio-saas/anthropic-administrator-automation/) — Automate Anthropic Admin tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`anthropic_administrator-automation`](./composio-saas/anthropic_administrator-automation/) — Automate Anthropic Admin tasks via Rube MCP (Composio): API keys, usage, workspaces, and organization management. Always search tools first for current schemas.
+- [`apaleo-automation`](./composio-saas/apaleo-automation/) — Automate Apaleo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`apex27-automation`](./composio-saas/apex27-automation/) — Automate Apex27 tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`api-bible-automation`](./composio-saas/api-bible-automation/) — Automate API Bible tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`api-labz-automation`](./composio-saas/api-labz-automation/) — Automate API Labz tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`api-ninjas-automation`](./composio-saas/api-ninjas-automation/) — Automate API Ninjas tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`api-sports-automation`](./composio-saas/api-sports-automation/) — Automate API Sports tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`api2pdf-automation`](./composio-saas/api2pdf-automation/) — Automate Api2pdf tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`apiflash-automation`](./composio-saas/apiflash-automation/) — Automate Apiflash tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`apify-automation`](./composio-saas/apify-automation/) — Automate web scraping and data extraction with Apify -- run Actors, manage datasets, create reusable tasks, and retrieve crawl results through the Composio Apify integration.
+- [`apilio-automation`](./composio-saas/apilio-automation/) — Automate Apilio tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`apipie-ai-automation`](./composio-saas/apipie-ai-automation/) — Automate Apipie AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`apitemplate-io-automation`](./composio-saas/apitemplate-io-automation/) — Automate Apitemplate IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`apiverve-automation`](./composio-saas/apiverve-automation/) — Automate Apiverve tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`apollo-automation`](./composio-saas/apollo-automation/) — Automate Apollo.io lead generation -- search organizations, discover contacts, enrich prospect data, manage contact stages, and build targeted outreach lists -- using natural language through the Comp...
+- [`appcircle-automation`](./composio-saas/appcircle-automation/) — Automate Appcircle tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`appdrag-automation`](./composio-saas/appdrag-automation/) — Automate Appdrag tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`appointo-automation`](./composio-saas/appointo-automation/) — Automate Appointo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`appsflyer-automation`](./composio-saas/appsflyer-automation/) — Automate Appsflyer tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`appveyor-automation`](./composio-saas/appveyor-automation/) — Automate Appveyor tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`aryn-automation`](./composio-saas/aryn-automation/) — Automate Aryn tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ascora-automation`](./composio-saas/ascora-automation/) — Automate Ascora tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ashby-automation`](./composio-saas/ashby-automation/) — Automate recruiting and hiring workflows in Ashby -- manage candidates, jobs, applications, interviews, and notes through natural language commands.
+- [`asin-data-api-automation`](./composio-saas/asin-data-api-automation/) — Automate Asin Data API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`astica-ai-automation`](./composio-saas/astica-ai-automation/) — Automate Astica AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`async-interview-automation`](./composio-saas/async-interview-automation/) — Automate Async Interview tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`atlassian-automation`](./composio-saas/atlassian-automation/) — Automate Atlassian tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`attio-automation`](./composio-saas/attio-automation/) — Automate Attio CRM operations -- search records, query contacts and companies with advanced filters, manage notes, list attributes, and navigate your relationship data -- using natural language throug...
+- [`auth0-automation`](./composio-saas/auth0-automation/) — Automate Auth0 tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`autobound-automation`](./composio-saas/autobound-automation/) — Automate Autobound tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`autom-automation`](./composio-saas/autom-automation/) — Automate Autom tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`axonaut-automation`](./composio-saas/axonaut-automation/) — Automate Axonaut tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ayrshare-automation`](./composio-saas/ayrshare-automation/) — Automate Ayrshare tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`backendless-automation`](./composio-saas/backendless-automation/) — Automate Backendless tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bannerbear-automation`](./composio-saas/bannerbear-automation/) — Automate Bannerbear tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bart-automation`](./composio-saas/bart-automation/) — Automate Bart tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`baselinker-automation`](./composio-saas/baselinker-automation/) — Automate Baselinker tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`baserow-automation`](./composio-saas/baserow-automation/) — Automate Baserow tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`basin-automation`](./composio-saas/basin-automation/) — Automate Basin tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`battlenet-automation`](./composio-saas/battlenet-automation/) — Automate Battlenet tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`beaconchain-automation`](./composio-saas/beaconchain-automation/) — Automate Beaconchain tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`beaconstac-automation`](./composio-saas/beaconstac-automation/) — Automate Beaconstac tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`beamer-automation`](./composio-saas/beamer-automation/) — Automate Beamer tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`beeminder-automation`](./composio-saas/beeminder-automation/) — Automate Beeminder tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bench-automation`](./composio-saas/bench-automation/) — Automate Bench tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`benchmark-email-automation`](./composio-saas/benchmark-email-automation/) — Automate Benchmark Email tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`benzinga-automation`](./composio-saas/benzinga-automation/) — Automate Benzinga tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bestbuy-automation`](./composio-saas/bestbuy-automation/) — Automate Bestbuy tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`better-proposals-automation`](./composio-saas/better-proposals-automation/) — Automate Better Proposals tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`better-stack-automation`](./composio-saas/better-stack-automation/) — Automate Better Stack tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bidsketch-automation`](./composio-saas/bidsketch-automation/) — Automate Bidsketch tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`big-data-cloud-automation`](./composio-saas/big-data-cloud-automation/) — Automate Big Data Cloud tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bigmailer-automation`](./composio-saas/bigmailer-automation/) — Automate Bigmailer tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bigml-automation`](./composio-saas/bigml-automation/) — Automate Bigml tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bigpicture-io-automation`](./composio-saas/bigpicture-io-automation/) — Automate Bigpicture IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bitquery-automation`](./composio-saas/bitquery-automation/) — Automate Bitquery tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bitwarden-automation`](./composio-saas/bitwarden-automation/) — Automate Bitwarden tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`blackbaud-automation`](./composio-saas/blackbaud-automation/) — Automate Blackbaud tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`blackboard-automation`](./composio-saas/blackboard-automation/) — Automate Blackboard tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`blocknative-automation`](./composio-saas/blocknative-automation/) — Automate Blocknative tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`boldsign-automation`](./composio-saas/boldsign-automation/) — Automate Boldsign tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bolna-automation`](./composio-saas/bolna-automation/) — Automate Bolna tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`boloforms-automation`](./composio-saas/boloforms-automation/) — Automate Boloforms tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bolt-iot-automation`](./composio-saas/bolt-iot-automation/) — Automate Bolt Iot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bonsai-automation`](./composio-saas/bonsai-automation/) — Automate Bonsai tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bookingmood-automation`](./composio-saas/bookingmood-automation/) — Automate Bookingmood tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`booqable-automation`](./composio-saas/booqable-automation/) — Automate Booqable tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`borneo-automation`](./composio-saas/borneo-automation/) — Automate Borneo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`botbaba-automation`](./composio-saas/botbaba-automation/) — Automate Botbaba tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`botpress-automation`](./composio-saas/botpress-automation/) — Automate Botpress tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`botsonic-automation`](./composio-saas/botsonic-automation/) — Automate Botsonic tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`botstar-automation`](./composio-saas/botstar-automation/) — Automate Botstar tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bouncer-automation`](./composio-saas/bouncer-automation/) — Automate Bouncer tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`boxhero-automation`](./composio-saas/boxhero-automation/) — Automate Boxhero tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`braintree-automation`](./composio-saas/braintree-automation/) — Braintree Automation: manage payment processing via Stripe-compatible tools for customers, subscriptions, payment methods, and transactions
+- [`brandfetch-automation`](./composio-saas/brandfetch-automation/) — Automate Brandfetch tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`breeze-automation`](./composio-saas/breeze-automation/) — Automate Breeze tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`breezy-hr-automation`](./composio-saas/breezy-hr-automation/) — Automate Breezy HR tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`brex-automation`](./composio-saas/brex-automation/) — Automate Brex tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`brex-staging-automation`](./composio-saas/brex-staging-automation/) — Automate Brex Staging tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`brightdata-automation`](./composio-saas/brightdata-automation/) — Automate Brightdata tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`brightpearl-automation`](./composio-saas/brightpearl-automation/) — Automate Brightpearl tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`brilliant-directories-automation`](./composio-saas/brilliant-directories-automation/) — Automate Brilliant Directories tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`browseai-automation`](./composio-saas/browseai-automation/) — Automate Browseai tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`browser-tool-automation`](./composio-saas/browser-tool-automation/) — Automate Browser Tool tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`browserbase-tool-automation`](./composio-saas/browserbase-tool-automation/) — Automate Browserbase Tool tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`browserhub-automation`](./composio-saas/browserhub-automation/) — Automate Browserhub tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`browserless-automation`](./composio-saas/browserless-automation/) — Automate Browserless tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`btcpay-server-automation`](./composio-saas/btcpay-server-automation/) — Automate Btcpay Server tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bubble-automation`](./composio-saas/bubble-automation/) — Automate Bubble tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bugbug-automation`](./composio-saas/bugbug-automation/) — Automate Bugbug tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bugherd-automation`](./composio-saas/bugherd-automation/) — Automate Bugherd tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bugsnag-automation`](./composio-saas/bugsnag-automation/) — Automate Bugsnag tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`buildkite-automation`](./composio-saas/buildkite-automation/) — Automate Buildkite tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`builtwith-automation`](./composio-saas/builtwith-automation/) — Automate Builtwith tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`bunnycdn-automation`](./composio-saas/bunnycdn-automation/) — Automate Bunnycdn tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`byteforms-automation`](./composio-saas/byteforms-automation/) — Automate Byteforms tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cabinpanda-automation`](./composio-saas/cabinpanda-automation/) — Automate Cabinpanda tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cal-automation`](./composio-saas/cal-automation/) — Automate Cal tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`calendarhero-automation`](./composio-saas/calendarhero-automation/) — Automate Calendarhero tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`callerapi-automation`](./composio-saas/callerapi-automation/) — Automate Callerapi tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`callingly-automation`](./composio-saas/callingly-automation/) — Automate Callingly tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`callpage-automation`](./composio-saas/callpage-automation/) — Automate Callpage tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`campaign-cleaner-automation`](./composio-saas/campaign-cleaner-automation/) — Automate Campaign Cleaner tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`campayn-automation`](./composio-saas/campayn-automation/) — Automate Campayn tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`canny-automation`](./composio-saas/canny-automation/) — Automate Canny tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`canvas-automation`](./composio-saas/canvas-automation/) — Automate Canvas tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`capsule-crm-automation`](./composio-saas/capsule-crm-automation/) — Automate Capsule CRM operations -- manage contacts (parties), run structured filter queries, track tasks and projects, log entries, and handle organizations -- using natural language through the Compo...
+- [`capsule_crm-automation`](./composio-saas/capsule_crm-automation/) — Automate Capsule CRM tasks via Rube MCP (Composio): contacts, opportunities, cases, tasks, and pipeline management. Always search tools first for current schemas.
+- [`carbone-automation`](./composio-saas/carbone-automation/) — Automate Carbone tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cardly-automation`](./composio-saas/cardly-automation/) — Automate Cardly tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`castingwords-automation`](./composio-saas/castingwords-automation/) — Automate Castingwords tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cats-automation`](./composio-saas/cats-automation/) — Automate Cats tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cdr-platform-automation`](./composio-saas/cdr-platform-automation/) — Automate Cdr Platform tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`census-bureau-automation`](./composio-saas/census-bureau-automation/) — Automate Census Bureau tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`centralstationcrm-automation`](./composio-saas/centralstationcrm-automation/) — Automate Centralstationcrm tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`certifier-automation`](./composio-saas/certifier-automation/) — Automate Certifier tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`chaser-automation`](./composio-saas/chaser-automation/) — Automate Chaser tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`chatbotkit-automation`](./composio-saas/chatbotkit-automation/) — Automate Chatbotkit tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`chatfai-automation`](./composio-saas/chatfai-automation/) — Automate Chatfai tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`chatwork-automation`](./composio-saas/chatwork-automation/) — Automate Chatwork tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`chmeetings-automation`](./composio-saas/chmeetings-automation/) — Automate Chmeetings tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cincopa-automation`](./composio-saas/cincopa-automation/) — Automate Cincopa tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`claid-ai-automation`](./composio-saas/claid-ai-automation/) — Automate Claid AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`classmarker-automation`](./composio-saas/classmarker-automation/) — Automate Classmarker tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`clearout-automation`](./composio-saas/clearout-automation/) — Automate Clearout tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`clickmeeting-automation`](./composio-saas/clickmeeting-automation/) — Automate Clickmeeting tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`clockify-automation`](./composio-saas/clockify-automation/) — Automate time tracking workflows in Clockify -- create and manage time entries, workspaces, and users through natural language commands.
+- [`cloudcart-automation`](./composio-saas/cloudcart-automation/) — Automate Cloudcart tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cloudconvert-automation`](./composio-saas/cloudconvert-automation/) — Automate Cloudconvert tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cloudflare-api-key-automation`](./composio-saas/cloudflare-api-key-automation/) — Automate Cloudflare API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cloudflare-automation`](./composio-saas/cloudflare-automation/) — Automate Cloudflare tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cloudflare-browser-rendering-automation`](./composio-saas/cloudflare-browser-rendering-automation/) — Automate Cloudflare Browser Rendering tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cloudinary-automation`](./composio-saas/cloudinary-automation/) — Automate Cloudinary media management including folder organization, upload presets, asset lookup, transformations, and usage monitoring through natural language commands
+- [`cloudlayer-automation`](./composio-saas/cloudlayer-automation/) — Automate Cloudlayer tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cloudpress-automation`](./composio-saas/cloudpress-automation/) — Automate Cloudpress tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`coassemble-automation`](./composio-saas/coassemble-automation/) — Automate Coassemble tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`codacy-automation`](./composio-saas/codacy-automation/) — Automate Codacy tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`codeinterpreter-automation`](./composio-saas/codeinterpreter-automation/) — Automate Codeinterpreter tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`codereadr-automation`](./composio-saas/codereadr-automation/) — Automate Codereadr tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`coinbase-automation`](./composio-saas/coinbase-automation/) — Coinbase Automation: list and manage cryptocurrency wallets, accounts, and portfolio data via Coinbase CDP SDK
+- [`coinmarketcal-automation`](./composio-saas/coinmarketcal-automation/) — Automate Coinmarketcal tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`coinmarketcap-automation`](./composio-saas/coinmarketcap-automation/) — Automate Coinmarketcap tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`coinranking-automation`](./composio-saas/coinranking-automation/) — Automate Coinranking tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`college-football-data-automation`](./composio-saas/college-football-data-automation/) — Automate College Football Data tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`composio-automation`](./composio-saas/composio-automation/) — Automate Composio tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`composio-search-automation`](./composio-saas/composio-search-automation/) — Automate Composio Search tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`connecteam-automation`](./composio-saas/connecteam-automation/) — Automate Connecteam tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`contentful-automation`](./composio-saas/contentful-automation/) — Automate headless CMS operations in Contentful -- list spaces, retrieve space metadata, and update space configurations through the Composio Contentful integration.
+- [`contentful-graphql-automation`](./composio-saas/contentful-graphql-automation/) — Automate Contentful Graphql tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`control-d-automation`](./composio-saas/control-d-automation/) — Automate Control D tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`conversion-tools-automation`](./composio-saas/conversion-tools-automation/) — Automate Conversion Tools tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`convertapi-automation`](./composio-saas/convertapi-automation/) — Automate Convertapi tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`conveyor-automation`](./composio-saas/conveyor-automation/) — Automate Conveyor tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`convolo-ai-automation`](./composio-saas/convolo-ai-automation/) — Automate Convolo AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`corrently-automation`](./composio-saas/corrently-automation/) — Automate Corrently tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`countdown-api-automation`](./composio-saas/countdown-api-automation/) — Automate Countdown API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`coupa-automation`](./composio-saas/coupa-automation/) — Automate Coupa tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`craftmypdf-automation`](./composio-saas/craftmypdf-automation/) — Automate Craftmypdf tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`crowdin-automation`](./composio-saas/crowdin-automation/) — Automate Crowdin tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`crustdata-automation`](./composio-saas/crustdata-automation/) — Automate Crustdata tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cults-automation`](./composio-saas/cults-automation/) — Automate Cults tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`curated-automation`](./composio-saas/curated-automation/) — Automate Curated tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`currents-api-automation`](./composio-saas/currents-api-automation/) — Automate Currents API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`customer-io-automation`](./composio-saas/customer-io-automation/) — Automate customer engagement workflows including broadcast triggers, message analytics, segment management, and newsletter tracking through Customer.io via Composio
+- [`customgpt-automation`](./composio-saas/customgpt-automation/) — Automate Customgpt tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`customjs-automation`](./composio-saas/customjs-automation/) — Automate Customjs tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`cutt-ly-automation`](./composio-saas/cutt-ly-automation/) — Automate Cutt Ly tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`d2lbrightspace-automation`](./composio-saas/d2lbrightspace-automation/) — Automate D2lbrightspace tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dadata-ru-automation`](./composio-saas/dadata-ru-automation/) — Automate Dadata Ru tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`daffy-automation`](./composio-saas/daffy-automation/) — Automate Daffy tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dailybot-automation`](./composio-saas/dailybot-automation/) — Automate Dailybot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`datagma-automation`](./composio-saas/datagma-automation/) — Automate Datagma tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`datarobot-automation`](./composio-saas/datarobot-automation/) — Automate Datarobot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`deadline-funnel-automation`](./composio-saas/deadline-funnel-automation/) — Automate Deadline Funnel tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`deel-automation`](./composio-saas/deel-automation/) — Automate Deel tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`deepgram-automation`](./composio-saas/deepgram-automation/) — Automate Deepgram tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`demio-automation`](./composio-saas/demio-automation/) — Automate Demio tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`desktime-automation`](./composio-saas/desktime-automation/) — Automate Desktime tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`detrack-automation`](./composio-saas/detrack-automation/) — Automate Detrack tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dialmycalls-automation`](./composio-saas/dialmycalls-automation/) — Automate Dialmycalls tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dialpad-automation`](./composio-saas/dialpad-automation/) — Automate Dialpad tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dictionary-api-automation`](./composio-saas/dictionary-api-automation/) — Automate Dictionary API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`diffbot-automation`](./composio-saas/diffbot-automation/) — Automate Diffbot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`digicert-automation`](./composio-saas/digicert-automation/) — Automate Digicert tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`digital-ocean-automation`](./composio-saas/digital-ocean-automation/) — Automate DigitalOcean tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`discordbot-automation`](./composio-saas/discordbot-automation/) — Automate Discordbot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dnsfilter-automation`](./composio-saas/dnsfilter-automation/) — Automate Dnsfilter tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dock-certs-automation`](./composio-saas/dock-certs-automation/) — Automate Dock Certs tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`docker-hub-automation`](./composio-saas/docker-hub-automation/) — Automate Docker Hub operations -- manage organizations, repositories, teams, members, and webhooks via the Composio MCP integration.
+- [`docker_hub-automation`](./composio-saas/docker_hub-automation/) — Automate Docker Hub tasks via Rube MCP (Composio): repositories, images, tags, and container registry management. Always search tools first for current schemas.
+- [`docmosis-automation`](./composio-saas/docmosis-automation/) — Automate Docmosis tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`docnify-automation`](./composio-saas/docnify-automation/) — Automate Docnify tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`docsbot-ai-automation`](./composio-saas/docsbot-ai-automation/) — Automate Docsbot AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`docsumo-automation`](./composio-saas/docsumo-automation/) — Automate Docsumo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`docugenerate-automation`](./composio-saas/docugenerate-automation/) — Automate Docugenerate tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`documenso-automation`](./composio-saas/documenso-automation/) — Automate Documenso tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`documint-automation`](./composio-saas/documint-automation/) — Automate Documint tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`docupilot-automation`](./composio-saas/docupilot-automation/) — Automate Docupilot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`docupost-automation`](./composio-saas/docupost-automation/) — Automate Docupost tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`docuseal-automation`](./composio-saas/docuseal-automation/) — Automate Docuseal tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`doppler-marketing-automation-automation`](./composio-saas/doppler-marketing-automation-automation/) — Automate Doppler Marketing Automation tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`doppler-secretops-automation`](./composio-saas/doppler-secretops-automation/) — Automate Doppler Secretops tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dotsimple-automation`](./composio-saas/dotsimple-automation/) — Automate Dotsimple tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dovetail-automation`](./composio-saas/dovetail-automation/) — Automate Dovetail tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dpd2-automation`](./composio-saas/dpd2-automation/) — Automate Dpd2 tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`draftable-automation`](./composio-saas/draftable-automation/) — Automate Draftable tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dreamstudio-automation`](./composio-saas/dreamstudio-automation/) — Automate Dreamstudio tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`drip-jobs-automation`](./composio-saas/drip-jobs-automation/) — Automate Drip Jobs tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dripcel-automation`](./composio-saas/dripcel-automation/) — Automate Dripcel tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dromo-automation`](./composio-saas/dromo-automation/) — Automate Dromo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dropbox-sign-automation`](./composio-saas/dropbox-sign-automation/) — Automate Dropbox Sign tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dropcontact-automation`](./composio-saas/dropcontact-automation/) — Automate Dropcontact tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dungeon-fighter-online-automation`](./composio-saas/dungeon-fighter-online-automation/) — Automate Dungeon Fighter Online tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`dynamics-365-automation`](./composio-saas/dynamics-365-automation/) — Dynamics 365 Automation: manage CRM contacts, accounts, leads, opportunities, sales orders, invoices, and cases via the Dynamics CRM Web API
+- [`echtpost-automation`](./composio-saas/echtpost-automation/) — Automate Echtpost tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`elevenlabs-automation`](./composio-saas/elevenlabs-automation/) — Automate ElevenLabs text-to-speech workflows -- generate speech from text, browse and inspect voices, check subscription limits, list models, stream audio, and retrieve history via the Composio MCP in...
+- [`elorus-automation`](./composio-saas/elorus-automation/) — Automate Elorus tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`emailable-automation`](./composio-saas/emailable-automation/) — Automate Emailable tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`emaillistverify-automation`](./composio-saas/emaillistverify-automation/) — Automate Emaillistverify tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`emailoctopus-automation`](./composio-saas/emailoctopus-automation/) — Automate Emailoctopus tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`emelia-automation`](./composio-saas/emelia-automation/) — Automate Emelia tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`encodian-automation`](./composio-saas/encodian-automation/) — Automate Encodian tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`endorsal-automation`](./composio-saas/endorsal-automation/) — Automate Endorsal tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`enginemailer-automation`](./composio-saas/enginemailer-automation/) — Automate Enginemailer tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`enigma-automation`](./composio-saas/enigma-automation/) — Automate Enigma tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`entelligence-automation`](./composio-saas/entelligence-automation/) — Automate Entelligence tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`eodhd-apis-automation`](./composio-saas/eodhd-apis-automation/) — Automate Eodhd Apis tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`epic-games-automation`](./composio-saas/epic-games-automation/) — Automate Epic Games tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`esignatures-io-automation`](./composio-saas/esignatures-io-automation/) — Automate Esignatures IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`espocrm-automation`](./composio-saas/espocrm-automation/) — Automate Espocrm tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`esputnik-automation`](./composio-saas/esputnik-automation/) — Automate Esputnik tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`etermin-automation`](./composio-saas/etermin-automation/) — Automate Etermin tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`evenium-automation`](./composio-saas/evenium-automation/) — Automate Evenium tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`eventbrite-automation`](./composio-saas/eventbrite-automation/) — Automate Eventbrite event management, attendee tracking, organization discovery, and category browsing through natural language commands
+- [`eventee-automation`](./composio-saas/eventee-automation/) — Automate Eventee tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`eventzilla-automation`](./composio-saas/eventzilla-automation/) — Automate Eventzilla tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`everhour-automation`](./composio-saas/everhour-automation/) — Automate Everhour tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`eversign-automation`](./composio-saas/eversign-automation/) — Automate Eversign tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`exa-automation`](./composio-saas/exa-automation/) — Automate Exa tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`excel-automation`](./composio-saas/excel-automation/) — Excel Automation: create workbooks, manage worksheets, read/write cell data, and format spreadsheets via Microsoft Excel and Google Sheets integration
+- [`exist-automation`](./composio-saas/exist-automation/) — Automate Exist tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`expofp-automation`](./composio-saas/expofp-automation/) — Automate Expofp tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`extracta-ai-automation`](./composio-saas/extracta-ai-automation/) — Automate Extracta AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`facebook-automation`](./composio-saas/facebook-automation/) — Automate Facebook Page management including post creation, scheduling, video uploads, Messenger conversations, and audience engagement via Composio
+- [`faceup-automation`](./composio-saas/faceup-automation/) — Automate Faceup tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`factorial-automation`](./composio-saas/factorial-automation/) — Automate Factorial tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`feathery-automation`](./composio-saas/feathery-automation/) — Automate Feathery tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`felt-automation`](./composio-saas/felt-automation/) — Automate Felt tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fibery-automation`](./composio-saas/fibery-automation/) — Automate Fibery tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fidel-api-automation`](./composio-saas/fidel-api-automation/) — Automate Fidel API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`files-com-automation`](./composio-saas/files-com-automation/) — Automate Files Com tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fillout-forms-automation`](./composio-saas/fillout-forms-automation/) — Automate Fillout tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fillout_forms-automation`](./composio-saas/fillout_forms-automation/) — Automate Fillout tasks via Rube MCP (Composio): forms, submissions, workflows, and form builder. Always search tools first for current schemas.
+- [`finage-automation`](./composio-saas/finage-automation/) — Automate Finage tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`findymail-automation`](./composio-saas/findymail-automation/) — Automate Findymail tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`finerworks-automation`](./composio-saas/finerworks-automation/) — Automate Finerworks tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fingertip-automation`](./composio-saas/fingertip-automation/) — Automate Fingertip tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`finmei-automation`](./composio-saas/finmei-automation/) — Automate Finmei tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fireberry-automation`](./composio-saas/fireberry-automation/) — Automate Fireberry tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`firecrawl-automation`](./composio-saas/firecrawl-automation/) — Automate web crawling and data extraction with Firecrawl -- scrape pages, crawl sites, extract structured data, batch scrape URLs, and map website structures through the Composio Firecrawl integration...
+- [`fireflies-automation`](./composio-saas/fireflies-automation/) — Automate Fireflies tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`firmao-automation`](./composio-saas/firmao-automation/) — Automate Firmao tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fitbit-automation`](./composio-saas/fitbit-automation/) — Automate Fitbit tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fixer-automation`](./composio-saas/fixer-automation/) — Automate Fixer tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fixer-io-automation`](./composio-saas/fixer-io-automation/) — Automate Fixer IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`flexisign-automation`](./composio-saas/flexisign-automation/) — Automate Flexisign tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`flowiseai-automation`](./composio-saas/flowiseai-automation/) — Automate Flowiseai tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`flutterwave-automation`](./composio-saas/flutterwave-automation/) — Automate Flutterwave tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fluxguard-automation`](./composio-saas/fluxguard-automation/) — Automate Fluxguard tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`folk-automation`](./composio-saas/folk-automation/) — Automate Folk tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fomo-automation`](./composio-saas/fomo-automation/) — Automate Fomo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`forcemanager-automation`](./composio-saas/forcemanager-automation/) — Automate Forcemanager tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`formbricks-automation`](./composio-saas/formbricks-automation/) — Automate Formbricks tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`formcarry-automation`](./composio-saas/formcarry-automation/) — Automate Formcarry tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`formdesk-automation`](./composio-saas/formdesk-automation/) — Automate Formdesk tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`formsite-automation`](./composio-saas/formsite-automation/) — Automate Formsite tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`foursquare-automation`](./composio-saas/foursquare-automation/) — Automate Foursquare tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fraudlabs-pro-automation`](./composio-saas/fraudlabs-pro-automation/) — Automate Fraudlabs Pro tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`freshbooks-automation`](./composio-saas/freshbooks-automation/) — FreshBooks Automation: manage businesses, projects, time tracking, and billing in FreshBooks cloud accounting
+- [`front-automation`](./composio-saas/front-automation/) — Automate Front tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`fullenrich-automation`](./composio-saas/fullenrich-automation/) — Automate Fullenrich tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gagelist-automation`](./composio-saas/gagelist-automation/) — Automate Gagelist tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gamma-automation`](./composio-saas/gamma-automation/) — Automate Gamma tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gan-ai-automation`](./composio-saas/gan-ai-automation/) — Automate Gan AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gatherup-automation`](./composio-saas/gatherup-automation/) — Automate Gatherup tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gemini-automation`](./composio-saas/gemini-automation/) — Automate Gemini tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gender-api-automation`](./composio-saas/gender-api-automation/) — Automate Gender API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`genderapi-io-automation`](./composio-saas/genderapi-io-automation/) — Automate Genderapi IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`genderize-automation`](./composio-saas/genderize-automation/) — Automate Genderize tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`geoapify-automation`](./composio-saas/geoapify-automation/) — Automate Geoapify tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`geocodio-automation`](./composio-saas/geocodio-automation/) — Automate Geocodio tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`geokeo-automation`](./composio-saas/geokeo-automation/) — Automate Geokeo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`getform-automation`](./composio-saas/getform-automation/) — Automate Getform tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gift-up-automation`](./composio-saas/gift-up-automation/) — Automate Gift Up tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gigasheet-automation`](./composio-saas/gigasheet-automation/) — Automate Gigasheet tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`giphy-automation`](./composio-saas/giphy-automation/) — Automate Giphy tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gist-automation`](./composio-saas/gist-automation/) — Automate Gist tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`givebutter-automation`](./composio-saas/givebutter-automation/) — Automate Givebutter tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gladia-automation`](./composio-saas/gladia-automation/) — Automate Gladia tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gleap-automation`](./composio-saas/gleap-automation/) — Automate Gleap tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`globalping-automation`](./composio-saas/globalping-automation/) — Automate Globalping tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`go-to-webinar-automation`](./composio-saas/go-to-webinar-automation/) — Automate GoToWebinar tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`godial-automation`](./composio-saas/godial-automation/) — Automate Godial tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`gong-automation`](./composio-saas/gong-automation/) — Automate Gong conversation intelligence -- retrieve call recordings, transcripts, detailed analytics, speaker stats, and workspace data -- using natural language through the Composio MCP integration.
+- [`goodbits-automation`](./composio-saas/goodbits-automation/) — Automate Goodbits tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`goody-automation`](./composio-saas/goody-automation/) — Automate Goody tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`google-address-validation-automation`](./composio-saas/google-address-validation-automation/) — Automate Google Address Validation tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`google-admin-automation`](./composio-saas/google-admin-automation/) — Automate Google Workspace Admin tasks via Rube MCP (Composio): manage users, groups, memberships, suspend accounts, create users, add aliases. Always search tools first for current schemas.
+- [`google-classroom-automation`](./composio-saas/google-classroom-automation/) — Automate Google Classroom tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`google-cloud-vision-automation`](./composio-saas/google-cloud-vision-automation/) — Automate Google Cloud Vision tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`google-maps-automation`](./composio-saas/google-maps-automation/) — Automate Google Maps tasks via Rube MCP (Composio): geocode addresses, search places, get directions, compute route matrices, reverse geocode, autocomplete, get place details. Always search tools firs...
+- [`google-search-console-automation`](./composio-saas/google-search-console-automation/) — Automate Google Search Console tasks via Rube MCP (Composio): query search analytics, list sites, inspect URLs, submit sitemaps, monitor search performance. Always search tools first for current schem...
+- [`google_admin-automation`](./composio-saas/google_admin-automation/) — Automate Google Admin tasks via Rube MCP (Composio): user management, org units, groups, and domain administration. Always search tools first for current schemas.
+- [`google_classroom-automation`](./composio-saas/google_classroom-automation/) — Automate Google Classroom tasks via Rube MCP (Composio): course management, assignments, student rosters, and announcements. Always search tools first for current schemas.
+- [`google_maps-automation`](./composio-saas/google_maps-automation/) — Automate Google Maps tasks via Rube MCP (Composio): geocoding, directions, place search, and distance calculations. Always search tools first for current schemas.
+- [`google_search_console-automation`](./composio-saas/google_search_console-automation/) — Automate Google Search Console tasks via Rube MCP (Composio): search performance, URL inspection, sitemaps, and indexing status. Always search tools first for current schemas.
+- [`googleads-automation`](./composio-saas/googleads-automation/) — Automate Google Ads analytics tasks via Rube MCP (Composio): list Google Ads links, run GA4 reports, check compatibility, list properties and accounts. Always search tools first for current schemas.
+- [`googlebigquery-automation`](./composio-saas/googlebigquery-automation/) — Automate Google BigQuery tasks via Rube MCP (Composio): run SQL queries, explore datasets and metadata, execute MBQL queries via Metabase integration. Always search tools first for current schemas.
+- [`googlecalendar-automation`](./composio-saas/googlecalendar-automation/) — Automate Google Calendar tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`googledocs-automation`](./composio-saas/googledocs-automation/) — Automate Google Docs tasks via Rube MCP (Composio): create, edit, search, export, copy, and update documents. Always search tools first for current schemas.
+- [`googledrive-automation`](./composio-saas/googledrive-automation/) — Automate Google Drive tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`googlemeet-automation`](./composio-saas/googlemeet-automation/) — Automate Google Meet tasks via Rube MCP (Composio): create Meet spaces, schedule video conferences via Calendar events, manage meeting access. Always search tools first for current schemas.
+- [`googlephotos-automation`](./composio-saas/googlephotos-automation/) — Automate Google Photos tasks via Rube MCP (Composio): upload media, manage albums, search photos, batch add items, create and update albums. Always search tools first for current schemas.
+- [`googleslides-automation`](./composio-saas/googleslides-automation/) — Automate Google Slides tasks via Rube MCP (Composio): create presentations, add slides from Markdown, batch update, copy from templates, get thumbnails. Always search tools first for current schemas.
+- [`googlesuper-automation`](./composio-saas/googlesuper-automation/) — Automate Google Super tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`googletasks-automation`](./composio-saas/googletasks-automation/) — Automate Google Tasks via Rube MCP (Composio): create, list, update, delete, move, and bulk-insert tasks and task lists. Always search tools first for current schemas.
+- [`gorgias-automation`](./composio-saas/gorgias-automation/) — Automate e-commerce customer support workflows in Gorgias -- manage tickets, customers, tags, and teams through natural language commands.
+- [`gosquared-automation`](./composio-saas/gosquared-automation/) — Automate Gosquared tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`grafbase-automation`](./composio-saas/grafbase-automation/) — Automate Grafbase tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`graphhopper-automation`](./composio-saas/graphhopper-automation/) — Automate Graphhopper tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`griptape-automation`](./composio-saas/griptape-automation/) — Automate Griptape tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`grist-automation`](./composio-saas/grist-automation/) — Automate Grist tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`groqcloud-automation`](./composio-saas/groqcloud-automation/) — Automate AI inference, chat completions, audio translation, and TTS voice management through GroqCloud's high-performance API via Composio
+- [`gumroad-automation`](./composio-saas/gumroad-automation/) — Automate Gumroad product management, sales tracking, license verification, and webhook subscriptions using natural language through the Composio MCP integration.
+- [`habitica-automation`](./composio-saas/habitica-automation/) — Automate Habitica tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`hackernews-automation`](./composio-saas/hackernews-automation/) — Automate Hackernews tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`happy-scribe-automation`](./composio-saas/happy-scribe-automation/) — Automate Happy Scribe tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`harvest-automation`](./composio-saas/harvest-automation/) — Automate time tracking, project management, and invoicing workflows in Harvest -- log hours, manage projects, clients, and tasks through natural language commands.
+- [`hashnode-automation`](./composio-saas/hashnode-automation/) — Automate Hashnode tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`helcim-automation`](./composio-saas/helcim-automation/) — Automate Helcim tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`helloleads-automation`](./composio-saas/helloleads-automation/) — Automate Helloleads tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`helpwise-automation`](./composio-saas/helpwise-automation/) — Automate Helpwise tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`here-automation`](./composio-saas/here-automation/) — Automate Here tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`heygen-automation`](./composio-saas/heygen-automation/) — Automate AI video generation, avatar browsing, template-based video creation, and video status tracking through HeyGen's platform via Composio
+- [`heyreach-automation`](./composio-saas/heyreach-automation/) — Automate Heyreach tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`heyzine-automation`](./composio-saas/heyzine-automation/) — Automate Heyzine tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`highergov-automation`](./composio-saas/highergov-automation/) — Automate Highergov tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`highlevel-automation`](./composio-saas/highlevel-automation/) — Automate Highlevel tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`honeybadger-automation`](./composio-saas/honeybadger-automation/) — Automate Honeybadger tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`honeyhive-automation`](./composio-saas/honeyhive-automation/) — Automate Honeyhive tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`hookdeck-automation`](./composio-saas/hookdeck-automation/) — Automate Hookdeck tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`hotspotsystem-automation`](./composio-saas/hotspotsystem-automation/) — Automate Hotspotsystem tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`html-to-image-automation`](./composio-saas/html-to-image-automation/) — Automate Html To Image tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`humanitix-automation`](./composio-saas/humanitix-automation/) — Automate Humanitix tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`humanloop-automation`](./composio-saas/humanloop-automation/) — Automate Humanloop tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`hunter-automation`](./composio-saas/hunter-automation/) — Automate Hunter.io email intelligence -- search domains for email addresses, find specific contacts, verify email deliverability, manage leads, and monitor account usage -- using natural language thro...
+- [`hypeauditor-automation`](./composio-saas/hypeauditor-automation/) — Automate Hypeauditor tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`hyperbrowser-automation`](./composio-saas/hyperbrowser-automation/) — Automate Hyperbrowser tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`hyperise-automation`](./composio-saas/hyperise-automation/) — Automate Hyperise tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`hystruct-automation`](./composio-saas/hystruct-automation/) — Automate Hystruct tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`icims-talent-cloud-automation`](./composio-saas/icims-talent-cloud-automation/) — Automate Icims Talent Cloud tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`icypeas-automation`](./composio-saas/icypeas-automation/) — Automate Icypeas tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`idea-scale-automation`](./composio-saas/idea-scale-automation/) — Automate Idea Scale tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`identitycheck-automation`](./composio-saas/identitycheck-automation/) — Automate Identitycheck tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ignisign-automation`](./composio-saas/ignisign-automation/) — Automate Ignisign tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`imagekit-io-automation`](./composio-saas/imagekit-io-automation/) — Automate Imagekit IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`imgbb-automation`](./composio-saas/imgbb-automation/) — Automate Imgbb tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`imgix-automation`](./composio-saas/imgix-automation/) — Automate Imgix tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`influxdb-cloud-automation`](./composio-saas/influxdb-cloud-automation/) — Automate Influxdb Cloud tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`insighto-ai-automation`](./composio-saas/insighto-ai-automation/) — Automate Insighto AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`instacart-automation`](./composio-saas/instacart-automation/) — Automate Instacart tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`instantly-automation`](./composio-saas/instantly-automation/) — Automate Instantly cold email outreach -- manage campaigns, sending accounts, lead lists, bulk lead imports, and campaign analytics -- using natural language through the Composio MCP integration.
+- [`intelliprint-automation`](./composio-saas/intelliprint-automation/) — Automate Intelliprint tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`interzoid-automation`](./composio-saas/interzoid-automation/) — Automate Interzoid tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ip2location-automation`](./composio-saas/ip2location-automation/) — Automate Ip2location tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ip2location-io-automation`](./composio-saas/ip2location-io-automation/) — Automate Ip2location IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ip2proxy-automation`](./composio-saas/ip2proxy-automation/) — Automate Ip2proxy tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ip2whois-automation`](./composio-saas/ip2whois-automation/) — Automate Ip2whois tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ipdata-co-automation`](./composio-saas/ipdata-co-automation/) — Automate Ipdata co tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ipinfo-io-automation`](./composio-saas/ipinfo-io-automation/) — Automate Ipinfo IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`iqair-airvisual-automation`](./composio-saas/iqair-airvisual-automation/) — Automate Iqair Airvisual tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`jigsawstack-automation`](./composio-saas/jigsawstack-automation/) — Automate Jigsawstack tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`jobnimbus-automation`](./composio-saas/jobnimbus-automation/) — Automate Jobnimbus tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`jotform-automation`](./composio-saas/jotform-automation/) — Automate Jotform form listing, user management, activity history, folder organization, and plan inspection through natural language commands
+- [`jumpcloud-automation`](./composio-saas/jumpcloud-automation/) — Automate Jumpcloud tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`junglescout-automation`](./composio-saas/junglescout-automation/) — Automate Junglescout tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`kadoa-automation`](./composio-saas/kadoa-automation/) — Automate Kadoa tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`kaggle-automation`](./composio-saas/kaggle-automation/) — Automate Kaggle tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`kaleido-automation`](./composio-saas/kaleido-automation/) — Automate Kaleido tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`keap-automation`](./composio-saas/keap-automation/) — Automate Keap tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`keen-io-automation`](./composio-saas/keen-io-automation/) — Automate Keen IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`kickbox-automation`](./composio-saas/kickbox-automation/) — Automate Kickbox tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`kit-automation`](./composio-saas/kit-automation/) — Automate Kit tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`klipfolio-automation`](./composio-saas/klipfolio-automation/) — Automate Klipfolio tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ko-fi-automation`](./composio-saas/ko-fi-automation/) — Automate Ko Fi tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`kommo-automation`](./composio-saas/kommo-automation/) — Automate Kommo CRM operations -- manage leads, pipelines, pipeline stages, tasks, and custom fields -- using natural language through the Composio MCP integration.
+- [`kontent-ai-automation`](./composio-saas/kontent-ai-automation/) — Automate Kontent AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`kraken-io-automation`](./composio-saas/kraken-io-automation/) — Automate Kraken IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`l2s-automation`](./composio-saas/l2s-automation/) — Automate L2s tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`labs64-netlicensing-automation`](./composio-saas/labs64-netlicensing-automation/) — Automate Labs64 Netlicensing tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`landbot-automation`](./composio-saas/landbot-automation/) — Automate Landbot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`langbase-automation`](./composio-saas/langbase-automation/) — Automate Langbase tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`lastpass-automation`](./composio-saas/lastpass-automation/) — Automate Lastpass tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`launch_darkly-automation`](./composio-saas/launch_darkly-automation/) — Automate LaunchDarkly tasks via Rube MCP (Composio): feature flags, environments, segments, and rollout management. Always search tools first for current schemas.
+- [`launchdarkly-automation`](./composio-saas/launchdarkly-automation/) — Automate LaunchDarkly feature flag management -- list projects and environments, create and delete trigger workflows, and track code references via the Composio MCP integration.
+- [`leadfeeder-automation`](./composio-saas/leadfeeder-automation/) — Automate Leadfeeder tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`leadoku-automation`](./composio-saas/leadoku-automation/) — Automate Leadoku tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`leiga-automation`](./composio-saas/leiga-automation/) — Automate Leiga tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`lemlist-automation`](./composio-saas/lemlist-automation/) — Automate Lemlist multichannel outreach -- manage campaigns, enroll leads, add personalization variables, export campaign data, and handle unsubscribes via the Composio MCP integration.
+- [`lemon-squeezy-automation`](./composio-saas/lemon-squeezy-automation/) — Automate Lemon Squeezy store management -- products, orders, subscriptions, customers, discounts, and checkout tracking -- using natural language through the Composio MCP integration.
+- [`lemon_squeezy-automation`](./composio-saas/lemon_squeezy-automation/) — Automate Lemon Squeezy tasks via Rube MCP (Composio): products, orders, subscriptions, checkouts, and digital sales. Always search tools first for current schemas.
+- [`lessonspace-automation`](./composio-saas/lessonspace-automation/) — Automate Lessonspace tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`lever-automation`](./composio-saas/lever-automation/) — Automate recruiting workflows in Lever ATS -- manage opportunities, job postings, requisitions, pipeline stages, and candidate tags through the Composio Lever integration.
+- [`lever-sandbox-automation`](./composio-saas/lever-sandbox-automation/) — Automate Lever Sandbox tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`leverly-automation`](./composio-saas/leverly-automation/) — Automate Leverly tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`lexoffice-automation`](./composio-saas/lexoffice-automation/) — Automate Lexoffice tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`linguapop-automation`](./composio-saas/linguapop-automation/) — Automate Linguapop tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`linkhut-automation`](./composio-saas/linkhut-automation/) — Automate Linkhut tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`linkup-automation`](./composio-saas/linkup-automation/) — Automate Linkup tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`listclean-automation`](./composio-saas/listclean-automation/) — Automate Listclean tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`listennotes-automation`](./composio-saas/listennotes-automation/) — Automate Listennotes tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`livesession-automation`](./composio-saas/livesession-automation/) — Automate Livesession tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`lmnt-automation`](./composio-saas/lmnt-automation/) — Automate Lmnt tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`lodgify-automation`](./composio-saas/lodgify-automation/) — Automate Lodgify tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`logo-dev-automation`](./composio-saas/logo-dev-automation/) — Automate Logo Dev tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`loomio-automation`](./composio-saas/loomio-automation/) — Automate Loomio tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`loyverse-automation`](./composio-saas/loyverse-automation/) — Automate Loyverse tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`magnetic-automation`](./composio-saas/magnetic-automation/) — Automate Magnetic tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mailbluster-automation`](./composio-saas/mailbluster-automation/) — Automate Mailbluster tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mailboxlayer-automation`](./composio-saas/mailboxlayer-automation/) — Automate Mailboxlayer tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mailcheck-automation`](./composio-saas/mailcheck-automation/) — Automate Mailcheck tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mailcoach-automation`](./composio-saas/mailcoach-automation/) — Automate Mailcoach tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mailerlite-automation`](./composio-saas/mailerlite-automation/) — Automate email marketing workflows including subscriber management, campaign analytics, group segmentation, and account monitoring through MailerLite via Composio
+- [`mailersend-automation`](./composio-saas/mailersend-automation/) — Automate Mailersend tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mails-so-automation`](./composio-saas/mails-so-automation/) — Automate Mails So tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mailsoftly-automation`](./composio-saas/mailsoftly-automation/) — Automate Mailsoftly tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`maintainx-automation`](./composio-saas/maintainx-automation/) — Automate Maintainx tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`many-chat-automation`](./composio-saas/many-chat-automation/) — Automate ManyChat tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`many_chat-automation`](./composio-saas/many_chat-automation/) — Automate ManyChat tasks via Rube MCP (Composio): chatbot flows, subscribers, broadcasts, and messenger automation. Always search tools first for current schemas.
+- [`mapbox-automation`](./composio-saas/mapbox-automation/) — Automate Mapbox tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mapulus-automation`](./composio-saas/mapulus-automation/) — Automate Mapulus tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mboum-automation`](./composio-saas/mboum-automation/) — Automate Mboum tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`melo-automation`](./composio-saas/melo-automation/) — Automate Melo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mem-automation`](./composio-saas/mem-automation/) — Automate Mem tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mem0-automation`](./composio-saas/mem0-automation/) — Automate Mem0 tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`memberspot-automation`](./composio-saas/memberspot-automation/) — Automate Memberspot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`memberstack-automation`](./composio-saas/memberstack-automation/) — Automate Memberstack tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`membervault-automation`](./composio-saas/membervault-automation/) — Automate Membervault tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`metaads-automation`](./composio-saas/metaads-automation/) — Automate Metaads tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`metaphor-automation`](./composio-saas/metaphor-automation/) — Automate Metaphor tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mezmo-automation`](./composio-saas/mezmo-automation/) — Automate Mezmo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`microsoft-clarity-automation`](./composio-saas/microsoft-clarity-automation/) — Automate user behavior analytics with Microsoft Clarity -- export heatmap data, session metrics, and engagement analytics segmented by browser, device, country, source, and more through the Composio M...
+- [`microsoft-tenant-automation`](./composio-saas/microsoft-tenant-automation/) — Automate Microsoft Tenant tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`microsoft_clarity-automation`](./composio-saas/microsoft_clarity-automation/) — Automate Microsoft Clarity tasks via Rube MCP (Composio): session recordings, heatmaps, and user behavior analytics. Always search tools first for current schemas.
+- [`minerstat-automation`](./composio-saas/minerstat-automation/) — Automate Minerstat tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`missive-automation`](./composio-saas/missive-automation/) — Automate Missive tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mistral-ai-automation`](./composio-saas/mistral-ai-automation/) — Automate Mistral AI operations -- manage files and libraries, upload documents for fine-tuning, batch processing, and OCR, track fine-tuning jobs, and build RAG pipelines via the Composio MCP integrat...
+- [`mistral_ai-automation`](./composio-saas/mistral_ai-automation/) — Automate Mistral AI tasks via Rube MCP (Composio): completions, embeddings, fine-tuning, and model management. Always search tools first for current schemas.
+- [`mocean-automation`](./composio-saas/mocean-automation/) — Automate Mocean tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`moco-automation`](./composio-saas/moco-automation/) — Automate Moco tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`modelry-automation`](./composio-saas/modelry-automation/) — Automate Modelry tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`moneybird-automation`](./composio-saas/moneybird-automation/) — Automate Moneybird tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`moonclerk-automation`](./composio-saas/moonclerk-automation/) — Automate Moonclerk tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`moosend-automation`](./composio-saas/moosend-automation/) — Automate Moosend tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mopinion-automation`](./composio-saas/mopinion-automation/) — Automate Mopinion tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`more-trees-automation`](./composio-saas/more-trees-automation/) — Automate More Trees tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`moxie-automation`](./composio-saas/moxie-automation/) — Automate Moxie tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`moz-automation`](./composio-saas/moz-automation/) — Automate Moz tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`msg91-automation`](./composio-saas/msg91-automation/) — Automate Msg91 tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mural-automation`](./composio-saas/mural-automation/) — Automate Mural tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mx-technologies-automation`](./composio-saas/mx-technologies-automation/) — Automate MX Technologies tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`mx-toolbox-automation`](./composio-saas/mx-toolbox-automation/) — Automate Mx Toolbox tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`nango-automation`](./composio-saas/nango-automation/) — Automate Nango tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`nano-nets-automation`](./composio-saas/nano-nets-automation/) — Automate Nano Nets tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`nasa-automation`](./composio-saas/nasa-automation/) — Automate Nasa tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`nasdaq-automation`](./composio-saas/nasdaq-automation/) — Automate Nasdaq tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ncscale-automation`](./composio-saas/ncscale-automation/) — Automate Ncscale tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`needle-automation`](./composio-saas/needle-automation/) — Automate Needle tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`neon-automation`](./composio-saas/neon-automation/) — Automate Neon serverless Postgres operations -- manage projects, branches, databases, roles, and connection URIs via the Composio MCP integration.
+- [`netsuite-automation`](./composio-saas/netsuite-automation/) — NetSuite Automation: manage customers, sales orders, invoices, inventory, and records via Oracle NetSuite ERP with SuiteQL queries
+- [`neuronwriter-automation`](./composio-saas/neuronwriter-automation/) — Automate Neuronwriter tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`neutrino-automation`](./composio-saas/neutrino-automation/) — Automate Neutrino tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`neverbounce-automation`](./composio-saas/neverbounce-automation/) — Automate Neverbounce tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`new-relic-automation`](./composio-saas/new-relic-automation/) — Automate New Relic observability workflows -- manage alert policies, notification channels, alert conditions, and monitor applications and browser apps via the Composio MCP integration.
+- [`new_relic-automation`](./composio-saas/new_relic-automation/) — Automate New Relic tasks via Rube MCP (Composio): APM, alerts, dashboards, NRQL queries, and infrastructure monitoring. Always search tools first for current schemas.
+- [`news-api-automation`](./composio-saas/news-api-automation/) — Automate News API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`nextdns-automation`](./composio-saas/nextdns-automation/) — Automate Nextdns tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ngrok-automation`](./composio-saas/ngrok-automation/) — Automate Ngrok tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ninox-automation`](./composio-saas/ninox-automation/) — Automate Ninox tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`nocrm-io-automation`](./composio-saas/nocrm-io-automation/) — Automate Nocrm IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`npm-automation`](./composio-saas/npm-automation/) — Automate NPM tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ocr-web-service-automation`](./composio-saas/ocr-web-service-automation/) — Automate OCR Web Service tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ocrspace-automation`](./composio-saas/ocrspace-automation/) — Automate Ocrspace tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`omnisend-automation`](./composio-saas/omnisend-automation/) — Automate ecommerce marketing workflows including contact management, bulk operations, and subscriber segmentation through Omnisend via Composio
+- [`oncehub-automation`](./composio-saas/oncehub-automation/) — Automate Oncehub tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`onedesk-automation`](./composio-saas/onedesk-automation/) — Automate Onedesk tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`onepage-automation`](./composio-saas/onepage-automation/) — Automate Onepage tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`onesignal-rest-api-automation`](./composio-saas/onesignal-rest-api-automation/) — Automate OneSignal tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`onesignal-user-auth-automation`](./composio-saas/onesignal-user-auth-automation/) — Automate Onesignal User Auth tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`onesignal_rest_api-automation`](./composio-saas/onesignal_rest_api-automation/) — Automate OneSignal tasks via Rube MCP (Composio): push notifications, segments, templates, and messaging. Always search tools first for current schemas.
+- [`open-sea-automation`](./composio-saas/open-sea-automation/) — Automate Open Sea tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`openai-automation`](./composio-saas/openai-automation/) — Automate OpenAI API operations -- generate responses with multimodal and structured output support, create embeddings, generate images, and list models via the Composio MCP integration.
+- [`opencage-automation`](./composio-saas/opencage-automation/) — Automate Opencage tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`opengraph-io-automation`](./composio-saas/opengraph-io-automation/) — Automate Opengraph IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`openperplex-automation`](./composio-saas/openperplex-automation/) — Automate Openperplex tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`openrouter-automation`](./composio-saas/openrouter-automation/) — Automate Openrouter tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`openweather-api-automation`](./composio-saas/openweather-api-automation/) — Automate Openweather API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`optimoroute-automation`](./composio-saas/optimoroute-automation/) — Automate Optimoroute tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`owl-protocol-automation`](./composio-saas/owl-protocol-automation/) — Automate Owl Protocol tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`page-x-automation`](./composio-saas/page-x-automation/) — Automate Page X tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pandadoc-automation`](./composio-saas/pandadoc-automation/) — Automate document workflows with PandaDoc -- create documents from files, manage contacts, organize folders, set up webhooks, create templates, and track document status through the Composio PandaDoc...
+- [`paradym-automation`](./composio-saas/paradym-automation/) — Automate Paradym tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`parallel-automation`](./composio-saas/parallel-automation/) — Automate Parallel tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`parma-automation`](./composio-saas/parma-automation/) — Automate Parma tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`parsehub-automation`](./composio-saas/parsehub-automation/) — Automate Parsehub tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`parsera-automation`](./composio-saas/parsera-automation/) — Automate Parsera tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`parseur-automation`](./composio-saas/parseur-automation/) — Automate Parseur tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`passcreator-automation`](./composio-saas/passcreator-automation/) — Automate Passcreator tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`passslot-automation`](./composio-saas/passslot-automation/) — Automate Passslot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`payhip-automation`](./composio-saas/payhip-automation/) — Automate Payhip tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pdf-api-io-automation`](./composio-saas/pdf-api-io-automation/) — Automate PDF API IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pdf-co-automation`](./composio-saas/pdf-co-automation/) — Automate PDF co tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pdf4me-automation`](./composio-saas/pdf4me-automation/) — Automate Pdf4me tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pdfless-automation`](./composio-saas/pdfless-automation/) — Automate Pdfless tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pdfmonkey-automation`](./composio-saas/pdfmonkey-automation/) — Automate Pdfmonkey tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`peopledatalabs-automation`](./composio-saas/peopledatalabs-automation/) — Automate Peopledatalabs tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`perigon-automation`](./composio-saas/perigon-automation/) — Automate Perigon tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`perplexityai-automation`](./composio-saas/perplexityai-automation/) — Automate Perplexityai tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`persistiq-automation`](./composio-saas/persistiq-automation/) — Automate Persistiq tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pexels-automation`](./composio-saas/pexels-automation/) — Automate Pexels tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`phantombuster-automation`](./composio-saas/phantombuster-automation/) — Automate lead generation, web scraping, and social media data extraction workflows through PhantomBuster's cloud platform via Composio
+- [`piggy-automation`](./composio-saas/piggy-automation/) — Automate Piggy tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`piloterr-automation`](./composio-saas/piloterr-automation/) — Automate Piloterr tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pilvio-automation`](./composio-saas/pilvio-automation/) — Automate Pilvio tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pingdom-automation`](./composio-saas/pingdom-automation/) — Automate Pingdom tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pipeline-crm-automation`](./composio-saas/pipeline-crm-automation/) — Automate Pipeline CRM tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`placekey-automation`](./composio-saas/placekey-automation/) — Automate Placekey tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`placid-automation`](./composio-saas/placid-automation/) — Automate Placid tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`plain-automation`](./composio-saas/plain-automation/) — Automate Plain tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`plasmic-automation`](./composio-saas/plasmic-automation/) — Automate Plasmic tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`platerecognizer-automation`](./composio-saas/platerecognizer-automation/) — Automate Platerecognizer tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`plisio-automation`](./composio-saas/plisio-automation/) — Automate Plisio tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`polygon-automation`](./composio-saas/polygon-automation/) — Automate Polygon tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`polygon-io-automation`](./composio-saas/polygon-io-automation/) — Automate Polygon IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`poptin-automation`](./composio-saas/poptin-automation/) — Automate Poptin tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`postgrid-automation`](./composio-saas/postgrid-automation/) — Automate Postgrid tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`postgrid-verify-automation`](./composio-saas/postgrid-verify-automation/) — Automate Postgrid Verify tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`precoro-automation`](./composio-saas/precoro-automation/) — Automate Precoro tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`prerender-automation`](./composio-saas/prerender-automation/) — Automate Prerender tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`printautopilot-automation`](./composio-saas/printautopilot-automation/) — Automate Printautopilot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`prisma-automation`](./composio-saas/prisma-automation/) — Automate Prisma tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`prismic-automation`](./composio-saas/prismic-automation/) — Automate headless CMS operations in Prismic -- query documents, search content, retrieve custom types, and manage repository refs through the Composio Prismic integration.
+- [`process-street-automation`](./composio-saas/process-street-automation/) — Automate Process Street tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`procfu-automation`](./composio-saas/procfu-automation/) — Automate Procfu tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`productboard-automation`](./composio-saas/productboard-automation/) — Automate product management workflows in Productboard -- manage features, notes, objectives, components, and releases through natural language commands.
+- [`productlane-automation`](./composio-saas/productlane-automation/) — Automate Productlane tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`project-bubble-automation`](./composio-saas/project-bubble-automation/) — Automate Project Bubble tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`proofly-automation`](./composio-saas/proofly-automation/) — Automate Proofly tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`proxiedmail-automation`](./composio-saas/proxiedmail-automation/) — Automate Proxiedmail tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pushbullet-automation`](./composio-saas/pushbullet-automation/) — Automate Pushbullet tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`pushover-automation`](./composio-saas/pushover-automation/) — Automate Pushover tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`quaderno-automation`](./composio-saas/quaderno-automation/) — Automate Quaderno tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`qualaroo-automation`](./composio-saas/qualaroo-automation/) — Automate Qualaroo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`quickbooks-automation`](./composio-saas/quickbooks-automation/) — QuickBooks Automation: manage invoices, customers, accounts, and payments in QuickBooks Online for streamlined bookkeeping
+- [`radar-automation`](./composio-saas/radar-automation/) — Automate Radar tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`rafflys-automation`](./composio-saas/rafflys-automation/) — Automate Rafflys tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ragic-automation`](./composio-saas/ragic-automation/) — Automate Ragic tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`raisely-automation`](./composio-saas/raisely-automation/) — Automate Raisely tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ramp-automation`](./composio-saas/ramp-automation/) — Ramp Automation: manage corporate card transactions, reimbursements, users, and expense tracking via the Ramp platform
+- [`ravenseotools-automation`](./composio-saas/ravenseotools-automation/) — Automate Ravenseotools tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`re-amaze-automation`](./composio-saas/re-amaze-automation/) — Automate Re Amaze tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`realphonevalidation-automation`](./composio-saas/realphonevalidation-automation/) — Automate Realphonevalidation tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`recallai-automation`](./composio-saas/recallai-automation/) — Automate Recallai tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`recruitee-automation`](./composio-saas/recruitee-automation/) — Automate Recruitee tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`refiner-automation`](./composio-saas/refiner-automation/) — Automate Refiner tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`remarkety-automation`](./composio-saas/remarkety-automation/) — Automate Remarkety tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`remote-retrieval-automation`](./composio-saas/remote-retrieval-automation/) — Automate Remote Retrieval tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`remove-bg-automation`](./composio-saas/remove-bg-automation/) — Automate Remove Bg tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`renderform-automation`](./composio-saas/renderform-automation/) — Automate Renderform tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`repairshopr-automation`](./composio-saas/repairshopr-automation/) — Automate Repairshopr tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`replicate-automation`](./composio-saas/replicate-automation/) — Automate Replicate AI model operations -- run predictions, upload files, inspect model schemas, list versions, and manage prediction history via the Composio MCP integration.
+- [`reply-automation`](./composio-saas/reply-automation/) — Automate Reply tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`reply-io-automation`](./composio-saas/reply-io-automation/) — Automate Reply IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`resend-automation`](./composio-saas/resend-automation/) — Automate Resend tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`respond-io-automation`](./composio-saas/respond-io-automation/) — Automate Respond IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`retailed-automation`](./composio-saas/retailed-automation/) — Automate Retailed tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`retellai-automation`](./composio-saas/retellai-automation/) — Automate Retellai tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`retently-automation`](./composio-saas/retently-automation/) — Automate Retently tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`rev-ai-automation`](./composio-saas/rev-ai-automation/) — Automate Rev AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`revolt-automation`](./composio-saas/revolt-automation/) — Automate Revolt tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ring_central-automation`](./composio-saas/ring_central-automation/) — Automate RingCentral tasks via Rube MCP (Composio): calls, messages, meetings, and unified communications. Always search tools first for current schemas.
+- [`ringcentral-automation`](./composio-saas/ringcentral-automation/) — RingCentral automation via Rube MCP -- toolkit not currently available in Composio; no RING_CENTRAL_ tools found
+- [`rippling-automation`](./composio-saas/rippling-automation/) — Automate Rippling tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ritekit-automation`](./composio-saas/ritekit-automation/) — Automate Ritekit tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`rkvst-automation`](./composio-saas/rkvst-automation/) — Automate Rkvst tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`rocketlane-automation`](./composio-saas/rocketlane-automation/) — Automate Rocketlane tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`rootly-automation`](./composio-saas/rootly-automation/) — Automate Rootly tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`rosette-text-analytics-automation`](./composio-saas/rosette-text-analytics-automation/) — Automate Rosette Text Analytics tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`route4me-automation`](./composio-saas/route4me-automation/) — Automate Route4me tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`safetyculture-automation`](./composio-saas/safetyculture-automation/) — Automate Safetyculture tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sage-automation`](./composio-saas/sage-automation/) — Automate Sage tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`salesforce-marketing-cloud-automation`](./composio-saas/salesforce-marketing-cloud-automation/) — Automate Salesforce Marketing Cloud tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`salesforce-service-cloud-automation`](./composio-saas/salesforce-service-cloud-automation/) — Automate Salesforce Service Cloud tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`salesmate-automation`](./composio-saas/salesmate-automation/) — Automate Salesmate tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sap-successfactors-automation`](./composio-saas/sap-successfactors-automation/) — Automate SAP SuccessFactors tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`satismeter-automation`](./composio-saas/satismeter-automation/) — Automate Satismeter tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`scrape-do-automation`](./composio-saas/scrape-do-automation/) — Automate Scrape Do tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`scrapegraph-ai-automation`](./composio-saas/scrapegraph-ai-automation/) — Automate Scrapegraph AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`scrapfly-automation`](./composio-saas/scrapfly-automation/) — Automate Scrapfly tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`scrapingant-automation`](./composio-saas/scrapingant-automation/) — Automate Scrapingant tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`scrapingbee-automation`](./composio-saas/scrapingbee-automation/) — Automate Scrapingbee tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`screenshot-fyi-automation`](./composio-saas/screenshot-fyi-automation/) — Automate Screenshot Fyi tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`screenshotone-automation`](./composio-saas/screenshotone-automation/) — Automate Screenshotone tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`seat-geek-automation`](./composio-saas/seat-geek-automation/) — Automate Seat Geek tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`securitytrails-automation`](./composio-saas/securitytrails-automation/) — Automate Securitytrails tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`segmetrics-automation`](./composio-saas/segmetrics-automation/) — Automate Segmetrics tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`seismic-automation`](./composio-saas/seismic-automation/) — Automate Seismic tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`semanticscholar-automation`](./composio-saas/semanticscholar-automation/) — Automate Semanticscholar tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`semrush-automation`](./composio-saas/semrush-automation/) — Automate SEO analysis with SEMrush -- research keywords, analyze domain organic rankings, audit backlinks, assess keyword difficulty, and discover related terms through the Composio SEMrush integratio...
+- [`sendbird-ai-chabot-automation`](./composio-saas/sendbird-ai-chabot-automation/) — Automate Sendbird AI Chabot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sendbird-automation`](./composio-saas/sendbird-automation/) — Automate Sendbird tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sendfox-automation`](./composio-saas/sendfox-automation/) — Automate Sendfox tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sendlane-automation`](./composio-saas/sendlane-automation/) — Automate Sendlane tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sendloop-automation`](./composio-saas/sendloop-automation/) — Automate Sendloop tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sendspark-automation`](./composio-saas/sendspark-automation/) — Automate Sendspark tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sensibo-automation`](./composio-saas/sensibo-automation/) — Automate Sensibo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`seqera-automation`](./composio-saas/seqera-automation/) — Automate Seqera tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`serpapi-automation`](./composio-saas/serpapi-automation/) — Automate Serpapi tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`serpdog-automation`](./composio-saas/serpdog-automation/) — Automate Serpdog tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`serply-automation`](./composio-saas/serply-automation/) — Automate Serply tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`servicem8-automation`](./composio-saas/servicem8-automation/) — Automate Servicem8 tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sevdesk-automation`](./composio-saas/sevdesk-automation/) — Automate Sevdesk tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`share_point-automation`](./composio-saas/share_point-automation/) — Automate SharePoint tasks via Rube MCP (Composio): document libraries, sites, lists, and content management. Always search tools first for current schemas.
+- [`sharepoint-automation`](./composio-saas/sharepoint-automation/) — SharePoint Automation: manage sites, lists, documents, folders, pages, and search content across SharePoint and OneDrive
+- [`shipengine-automation`](./composio-saas/shipengine-automation/) — Automate Shipengine tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`short-io-automation`](./composio-saas/short-io-automation/) — Automate Short IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`short-menu-automation`](./composio-saas/short-menu-automation/) — Automate Short Menu tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`shortcut-automation`](./composio-saas/shortcut-automation/) — Automate project management workflows in Shortcut -- create stories, manage tasks, track epics, and organize workflows through natural language commands.
+- [`shorten-rest-automation`](./composio-saas/shorten-rest-automation/) — Automate Shorten Rest tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`shortpixel-automation`](./composio-saas/shortpixel-automation/) — Automate Shortpixel tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`shotstack-automation`](./composio-saas/shotstack-automation/) — Automate Shotstack tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sidetracker-automation`](./composio-saas/sidetracker-automation/) — Automate Sidetracker tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`signaturely-automation`](./composio-saas/signaturely-automation/) — Automate Signaturely tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`signpath-automation`](./composio-saas/signpath-automation/) — Automate Signpath tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`signwell-automation`](./composio-saas/signwell-automation/) — Automate Signwell tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`similarweb-digitalrank-api-automation`](./composio-saas/similarweb-digitalrank-api-automation/) — Automate SimilarWeb tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`similarweb_digitalrank_api-automation`](./composio-saas/similarweb_digitalrank_api-automation/) — Automate SimilarWeb tasks via Rube MCP (Composio): website traffic, rankings, and digital market intelligence. Always search tools first for current schemas.
+- [`simla-com-automation`](./composio-saas/simla-com-automation/) — Automate Simla Com tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`simple-analytics-automation`](./composio-saas/simple-analytics-automation/) — Automate Simple Analytics tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`simplesat-automation`](./composio-saas/simplesat-automation/) — Automate Simplesat tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sitespeakai-automation`](./composio-saas/sitespeakai-automation/) — Automate Sitespeakai tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`skyfire-automation`](./composio-saas/skyfire-automation/) — Automate Skyfire tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`slackbot-automation`](./composio-saas/slackbot-automation/) — Automate Slackbot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`smartproxy-automation`](./composio-saas/smartproxy-automation/) — Automate Smartproxy tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`smartrecruiters-automation`](./composio-saas/smartrecruiters-automation/) — Automate Smartrecruiters tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sms-alert-automation`](./composio-saas/sms-alert-automation/) — Automate SMS Alert tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`smtp2go-automation`](./composio-saas/smtp2go-automation/) — Automate Smtp2go tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`smugmug-automation`](./composio-saas/smugmug-automation/) — Automate Smugmug tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`snowflake-automation`](./composio-saas/snowflake-automation/) — Automate Snowflake data warehouse operations -- list databases, schemas, and tables, execute SQL statements, and manage data workflows via the Composio MCP integration.
+- [`sourcegraph-automation`](./composio-saas/sourcegraph-automation/) — Automate Sourcegraph tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`splitwise-automation`](./composio-saas/splitwise-automation/) — Automate Splitwise tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`spoki-automation`](./composio-saas/spoki-automation/) — Automate Spoki tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`spondyr-automation`](./composio-saas/spondyr-automation/) — Automate Spondyr tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`spotify-automation`](./composio-saas/spotify-automation/) — Automate Spotify workflows including playlist management, music search, playback control, and user profile access via Composio
+- [`spotlightr-automation`](./composio-saas/spotlightr-automation/) — Automate Spotlightr tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sslmate-cert-spotter-api-automation`](./composio-saas/sslmate-cert-spotter-api-automation/) — Automate Sslmate Cert Spotter API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`stack-exchange-automation`](./composio-saas/stack-exchange-automation/) — Automate Stack Exchange tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`stannp-automation`](./composio-saas/stannp-automation/) — Automate Stannp tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`starton-automation`](./composio-saas/starton-automation/) — Automate Starton tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`statuscake-automation`](./composio-saas/statuscake-automation/) — Automate Statuscake tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`storeganise-automation`](./composio-saas/storeganise-automation/) — Automate Storeganise tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`storerocket-automation`](./composio-saas/storerocket-automation/) — Automate Storerocket tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`stormglass-io-automation`](./composio-saas/stormglass-io-automation/) — Automate Stormglass IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`strava-automation`](./composio-saas/strava-automation/) — Automate Strava tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`streamtime-automation`](./composio-saas/streamtime-automation/) — Automate Streamtime tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`supadata-automation`](./composio-saas/supadata-automation/) — Automate Supadata tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`superchat-automation`](./composio-saas/superchat-automation/) — Automate Superchat tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`supportbee-automation`](./composio-saas/supportbee-automation/) — Automate Supportbee tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`supportivekoala-automation`](./composio-saas/supportivekoala-automation/) — Automate Supportivekoala tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`survey_monkey-automation`](./composio-saas/survey_monkey-automation/) — Automate SurveyMonkey tasks via Rube MCP (Composio): surveys, responses, collectors, and survey analytics. Always search tools first for current schemas.
+- [`surveymonkey-automation`](./composio-saas/surveymonkey-automation/) — Automate SurveyMonkey survey creation, response collection, collector management, and survey discovery through natural language commands
+- [`svix-automation`](./composio-saas/svix-automation/) — Automate Svix tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`sympla-automation`](./composio-saas/sympla-automation/) — Automate Sympla tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`synthflow-ai-automation`](./composio-saas/synthflow-ai-automation/) — Automate Synthflow AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`taggun-automation`](./composio-saas/taggun-automation/) — Automate Taggun tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`talenthr-automation`](./composio-saas/talenthr-automation/) — Automate Talenthr tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`tally-automation`](./composio-saas/tally-automation/) — Automate Tally tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`tapfiliate-automation`](./composio-saas/tapfiliate-automation/) — Automate Tapfiliate tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`tapform-automation`](./composio-saas/tapform-automation/) — Automate Tapform tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`tavily-automation`](./composio-saas/tavily-automation/) — Automate Tavily tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`taxjar-automation`](./composio-saas/taxjar-automation/) — Automate Taxjar tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`teamcamp-automation`](./composio-saas/teamcamp-automation/) — Automate Teamcamp tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`telnyx-automation`](./composio-saas/telnyx-automation/) — Automate Telnyx tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`teltel-automation`](./composio-saas/teltel-automation/) — Automate Teltel tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`templated-automation`](./composio-saas/templated-automation/) — Automate Templated tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`test-app-automation`](./composio-saas/test-app-automation/) — Automate Test App tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`text-to-pdf-automation`](./composio-saas/text-to-pdf-automation/) — Automate Text To PDF tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`textcortex-automation`](./composio-saas/textcortex-automation/) — Automate Textcortex tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`textit-automation`](./composio-saas/textit-automation/) — Automate Textit tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`textrazor-automation`](./composio-saas/textrazor-automation/) — Automate Textrazor tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`thanks-io-automation`](./composio-saas/thanks-io-automation/) — Automate Thanks IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`the-odds-api-automation`](./composio-saas/the-odds-api-automation/) — Automate The Odds API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ticketmaster-automation`](./composio-saas/ticketmaster-automation/) — Automate Ticketmaster tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ticktick-automation`](./composio-saas/ticktick-automation/) — Automate Ticktick tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`timecamp-automation`](./composio-saas/timecamp-automation/) — Automate Timecamp tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`timekit-automation`](./composio-saas/timekit-automation/) — Automate Timekit tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`timelinesai-automation`](./composio-saas/timelinesai-automation/) — Automate Timelinesai tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`timelink-automation`](./composio-saas/timelink-automation/) — Automate Timelink tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`timely-automation`](./composio-saas/timely-automation/) — Automate Timely tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`tinyurl-automation`](./composio-saas/tinyurl-automation/) — Automate Tinyurl tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`tisane-automation`](./composio-saas/tisane-automation/) — Automate Tisane tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`toggl-automation`](./composio-saas/toggl-automation/) — Automate time tracking workflows in Toggl Track -- create time entries, manage projects, clients, tags, and workspaces through natural language commands.
+- [`token-metrics-automation`](./composio-saas/token-metrics-automation/) — Automate Token Metrics tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`tomba-automation`](./composio-saas/tomba-automation/) — Automate Tomba tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`tomtom-automation`](./composio-saas/tomtom-automation/) — Automate Tomtom tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`toneden-automation`](./composio-saas/toneden-automation/) — Automate Toneden tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`tpscheck-automation`](./composio-saas/tpscheck-automation/) — Automate Tpscheck tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`triggercmd-automation`](./composio-saas/triggercmd-automation/) — Automate Triggercmd tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`tripadvisor-content-api-automation`](./composio-saas/tripadvisor-content-api-automation/) — Automate TripAdvisor tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`turbot-pipes-automation`](./composio-saas/turbot-pipes-automation/) — Automate Turbot Pipes tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`turso-automation`](./composio-saas/turso-automation/) — Automate Turso tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`twelve-data-automation`](./composio-saas/twelve-data-automation/) — Automate Twelve Data tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`twitch-automation`](./composio-saas/twitch-automation/) — Automate Twitch tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`twocaptcha-automation`](./composio-saas/twocaptcha-automation/) — Automate Twocaptcha tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`typefully-automation`](./composio-saas/typefully-automation/) — Automate Typefully tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`typless-automation`](./composio-saas/typless-automation/) — Automate Typless tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`u301-automation`](./composio-saas/u301-automation/) — Automate U301 tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`unione-automation`](./composio-saas/unione-automation/) — Automate Unione tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`updown-io-automation`](./composio-saas/updown-io-automation/) — Automate Updown IO tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`uploadcare-automation`](./composio-saas/uploadcare-automation/) — Automate Uploadcare file management including listing, storing, inspecting, downloading, and organizing file groups through natural language commands
+- [`uptimerobot-automation`](./composio-saas/uptimerobot-automation/) — Automate Uptimerobot tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`userlist-automation`](./composio-saas/userlist-automation/) — Automate Userlist tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`v0-automation`](./composio-saas/v0-automation/) — Automate V0 tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`venly-automation`](./composio-saas/venly-automation/) — Automate Venly tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`veo-automation`](./composio-saas/veo-automation/) — Automate Veo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`verifiedemail-automation`](./composio-saas/verifiedemail-automation/) — Automate Verifiedemail tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`veriphone-automation`](./composio-saas/veriphone-automation/) — Automate Veriphone tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`vero-automation`](./composio-saas/vero-automation/) — Automate Vero tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`vestaboard-automation`](./composio-saas/vestaboard-automation/) — Automate Vestaboard tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`virustotal-automation`](./composio-saas/virustotal-automation/) — Automate Virustotal tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`visme-automation`](./composio-saas/visme-automation/) — Automate Visme tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`waboxapp-automation`](./composio-saas/waboxapp-automation/) — Automate Waboxapp tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`wachete-automation`](./composio-saas/wachete-automation/) — Automate Wachete tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`waiverfile-automation`](./composio-saas/waiverfile-automation/) — Automate Waiverfile tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`wakatime-automation`](./composio-saas/wakatime-automation/) — Automate Wakatime tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`wati-automation`](./composio-saas/wati-automation/) — Automate Wati tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`wave-accounting-automation`](./composio-saas/wave-accounting-automation/) — Wave Accounting toolkit is not currently available as a native integration. No Wave-specific tools were found in the Composio platform. This skill is a placeholder pending future integration.
+- [`wave_accounting-automation`](./composio-saas/wave_accounting-automation/) — Automate Wave Accounting tasks via Rube MCP (Composio): invoices, customers, payments, and small business accounting. Always search tools first for current schemas.
+- [`weathermap-automation`](./composio-saas/weathermap-automation/) — Automate Weathermap tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`webex-automation`](./composio-saas/webex-automation/) — Automate Cisco Webex messaging, rooms, teams, webhooks, and people management through natural language commands
+- [`webscraping-ai-automation`](./composio-saas/webscraping-ai-automation/) — Automate Webscraping AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`webvizio-automation`](./composio-saas/webvizio-automation/) — Automate Webvizio tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`whautomate-automation`](./composio-saas/whautomate-automation/) — Automate Whautomate tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`winston-ai-automation`](./composio-saas/winston-ai-automation/) — Automate Winston AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`wit-ai-automation`](./composio-saas/wit-ai-automation/) — Automate Wit AI tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`wiz-automation`](./composio-saas/wiz-automation/) — Automate Wiz tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`wolfram-alpha-api-automation`](./composio-saas/wolfram-alpha-api-automation/) — Automate Wolfram Alpha API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`woodpecker-co-automation`](./composio-saas/woodpecker-co-automation/) — Automate Woodpecker co tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`workable-automation`](./composio-saas/workable-automation/) — Automate Workable tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`workday-automation`](./composio-saas/workday-automation/) — Automate HR operations in Workday -- manage workers, time off requests, absence balances, and employee data through natural language commands.
+- [`workiom-automation`](./composio-saas/workiom-automation/) — Automate Workiom tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`worksnaps-automation`](./composio-saas/worksnaps-automation/) — Automate Worksnaps tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`writer-automation`](./composio-saas/writer-automation/) — Automate Writer tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`xero-automation`](./composio-saas/xero-automation/) — Xero Automation: manage invoices, contacts, payments, bank transactions, and accounts in Xero for cloud-based bookkeeping
+- [`y-gy-automation`](./composio-saas/y-gy-automation/) — Automate Y Gy tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`yandex-automation`](./composio-saas/yandex-automation/) — Automate Yandex tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`yelp-automation`](./composio-saas/yelp-automation/) — Automate Yelp tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`ynab-automation`](./composio-saas/ynab-automation/) — Automate Ynab tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`yousearch-automation`](./composio-saas/yousearch-automation/) — Automate Yousearch tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zenrows-automation`](./composio-saas/zenrows-automation/) — Automate Zenrows tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zenserp-automation`](./composio-saas/zenserp-automation/) — Automate Zenserp tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zeplin-automation`](./composio-saas/zeplin-automation/) — Automate Zeplin tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zerobounce-automation`](./composio-saas/zerobounce-automation/) — Automate Zerobounce tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zoho-automation`](./composio-saas/zoho-automation/) — Automate Zoho tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zoho-bigin-automation`](./composio-saas/zoho-bigin-automation/) — Automate Zoho Bigin tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zoho-books-automation`](./composio-saas/zoho-books-automation/) — Automate Zoho Books accounting workflows including invoice creation, bill management, contact lookup, payment tracking, and multi-organization support through natural language commands
+- [`zoho-desk-automation`](./composio-saas/zoho-desk-automation/) — Zoho Desk automation via Rube MCP -- toolkit not currently available in Composio; no ZOHO_DESK_ tools found
+- [`zoho-inventory-automation`](./composio-saas/zoho-inventory-automation/) — Automate Zoho Inventory tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zoho-invoice-automation`](./composio-saas/zoho-invoice-automation/) — Automate Zoho Invoice tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zoho-mail-automation`](./composio-saas/zoho-mail-automation/) — Automate Zoho Mail tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zoho_bigin-automation`](./composio-saas/zoho_bigin-automation/) — Automate Zoho Bigin tasks via Rube MCP (Composio): pipelines, contacts, companies, products, and small business CRM. Always search tools first for current schemas.
+- [`zoho_books-automation`](./composio-saas/zoho_books-automation/) — Automate Zoho Books tasks via Rube MCP (Composio): invoices, expenses, contacts, payments, and accounting. Always search tools first for current schemas.
+- [`zoho_desk-automation`](./composio-saas/zoho_desk-automation/) — Automate Zoho Desk tasks via Rube MCP (Composio): tickets, contacts, agents, departments, and help desk operations. Always search tools first for current schemas.
+- [`zoho_inventory-automation`](./composio-saas/zoho_inventory-automation/) — Automate Zoho Inventory tasks via Rube MCP (Composio): items, orders, warehouses, shipments, and stock management. Always search tools first for current schemas.
+- [`zoho_invoice-automation`](./composio-saas/zoho_invoice-automation/) — Automate Zoho Invoice tasks via Rube MCP (Composio): invoices, estimates, expenses, clients, and payment tracking. Always search tools first for current schemas.
+- [`zoho_mail-automation`](./composio-saas/zoho_mail-automation/) — Automate Zoho Mail tasks via Rube MCP (Composio): email sending, folders, labels, and mailbox management. Always search tools first for current schemas.
+- [`zoominfo-automation`](./composio-saas/zoominfo-automation/) — Automate Zoominfo tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zylvie-automation`](./composio-saas/zylvie-automation/) — Automate Zylvie tasks via Rube MCP (Composio). Always search tools first for current schemas.
+- [`zyte-api-automation`](./composio-saas/zyte-api-automation/) — Automate Zyte API tasks via Rube MCP (Composio). Always search tools first for current schemas.
+
+### K-Dense-AI Scientific Skills (134)
+
+_See [`./scientific/`](./scientific/) — [upstream](https://github.com/K-Dense-AI/claude-scientific-skills)_
+
+- [`adaptyv`](./scientific/adaptyv/) — How to use the Adaptyv Bio Foundry API and Python SDK for protein experiment design, submission, and results retrieval. Use this skill whenever the user mentions Adaptyv, Foundry API, protein binding...
+- [`aeon`](./scientific/aeon/) — This skill should be used for time series machine learning tasks including classification, regression, clustering, forecasting, anomaly detection, segmentation, and similarity search. Use when working...
+- [`anndata`](./scientific/anndata/) — Data structure for annotated matrices in single-cell analysis. Use when working with .h5ad files or integrating with the scverse ecosystem. This is the data format skill—for analysis workflows use sca...
+- [`arboreto`](./scientific/arboreto/) — Infer gene regulatory networks (GRNs) from gene expression data using scalable algorithms (GRNBoost2, GENIE3). Use when analyzing transcriptomics data (bulk RNA-seq, single-cell RNA-seq) to identify t...
+- [`astropy`](./scientific/astropy/) — Comprehensive Python library for astronomy and astrophysics. This skill should be used when working with astronomical data including celestial coordinates, physical units, FITS files, cosmological cal...
+- [`benchling-integration`](./scientific/benchling-integration/) — Benchling R&D platform integration. Access registry (DNA, proteins), inventory, ELN entries, workflows via API, build Benchling Apps, query Data Warehouse, for lab data management automation.
+- [`bgpt-paper-search`](./scientific/bgpt-paper-search/) — Search scientific papers and retrieve structured experimental data extracted from full-text studies via the BGPT MCP server. Returns 25+ fields per paper including methods, results, sample sizes, qual...
+- [`biopython`](./scientific/biopython/) — Comprehensive molecular biology toolkit. Use for sequence manipulation, file parsing (FASTA/GenBank/PDB), phylogenetics, and programmatic NCBI/PubMed access (Bio.Entrez). Best for batch processing, cu...
+- [`bioservices`](./scientific/bioservices/) — Unified Python interface to 40+ bioinformatics services. Use when querying multiple databases (UniProt, KEGG, ChEMBL, Reactome) in a single workflow with consistent API. Best for cross-database analys...
+- [`cellxgene-census`](./scientific/cellxgene-census/) — Query the CELLxGENE Census (61M+ cells) programmatically. Use when you need expression data across tissues, diseases, or cell types from the largest curated single-cell atlas. Best for population-scal...
+- [`cirq`](./scientific/cirq/) — Google quantum computing framework. Use when targeting Google Quantum AI hardware, designing noise-aware circuits, or running quantum characterization experiments. Best for Google hardware, noise mode...
+- [`citation-management`](./scientific/citation-management/) — Comprehensive citation management for academic research. Search Google Scholar and PubMed for papers, extract accurate metadata, validate citations, and generate properly formatted BibTeX entries. Thi...
+- [`clinical-decision-support`](./scientific/clinical-decision-support/) — Generate professional clinical decision support (CDS) documents for pharmaceutical and clinical research settings, including patient cohort analyses (biomarker-stratified with outcomes) and treatment...
+- [`clinical-reports`](./scientific/clinical-reports/) — Write comprehensive clinical reports including case reports (CARE guidelines), diagnostic reports (radiology/pathology/lab), clinical trial reports (ICH-E3, SAE, CSR), and patient documentation (SOAP,...
+- [`cobrapy`](./scientific/cobrapy/) — Constraint-based metabolic modeling (COBRA). FBA, FVA, gene knockouts, flux sampling, SBML models, for systems biology and metabolic engineering analysis.
+- [`consciousness-council`](./scientific/consciousness-council/) — Run a multi-perspective Mind Council deliberation on any question, decision, or creative challenge. Use this skill whenever the user wants diverse viewpoints, needs help making a tough decision, asks...
+- [`dask`](./scientific/dask/) — Distributed computing for larger-than-RAM pandas/NumPy workflows. Use when you need to scale existing pandas/NumPy code beyond memory or across clusters. Best for parallel file processing, distributed...
+- [`database-lookup`](./scientific/database-lookup/) — Search 78 public scientific, biomedical, materials science, and economic databases via REST APIs. Covers physics/astronomy (NASA, NIST, SDSS, SIMBAD), earth/environment (USGS, NOAA, EPA), chemistry/dr...
+- [`datamol`](./scientific/datamol/) — Pythonic wrapper around RDKit with simplified interface and sensible defaults. Preferred for standard drug discovery including SMILES parsing, standardization, descriptors, fingerprints, clustering, 3...
+- [`deepchem`](./scientific/deepchem/) — Molecular ML with diverse featurizers and pre-built datasets. Use for property prediction (ADMET, toxicity) with traditional ML or GNNs when you want extensive featurization options and MoleculeNet be...
+- [`deeptools`](./scientific/deeptools/) — NGS analysis toolkit. BAM to bigWig conversion, QC (correlation, PCA, fingerprints), heatmaps/profiles (TSS, peaks), for ChIP-seq, RNA-seq, ATAC-seq visualization.
+- [`depmap`](./scientific/depmap/) — Query the Cancer Dependency Map (DepMap) for cancer cell line gene dependency scores (CRISPR Chronos), drug sensitivity data, and gene effect profiles. Use for identifying cancer-specific vulnerabilit...
+- [`dhdna-profiler`](./scientific/dhdna-profiler/) — Extract cognitive patterns and thinking fingerprints from any text. Use this skill when the user wants to analyze how someone thinks, understand cognitive style, profile writing or speech patterns, co...
+- [`diffdock`](./scientific/diffdock/) — Diffusion-based molecular docking. Predict protein-ligand binding poses from PDB/SMILES, confidence scores, virtual screening, for structure-based drug design. Not for affinity prediction.
+- [`dnanexus-integration`](./scientific/dnanexus-integration/) — DNAnexus cloud genomics platform. Build apps/applets, manage data (upload/download), dxpy Python SDK, run workflows, FASTQ/BAM/VCF, for genomics pipeline development and execution.
+- [`docx`](./scientific/docx/) — Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', or requests to produce...
+- [`esm`](./scientific/esm/) — Comprehensive toolkit for protein language models including ESM3 (generative multimodal protein design across sequence, structure, and function) and ESM C (efficient protein embeddings and representat...
+- [`etetoolkit`](./scientific/etetoolkit/) — Phylogenetic tree toolkit (ETE). Tree manipulation (Newick/NHX), evolutionary event detection, orthology/paralogy, NCBI taxonomy, visualization (PDF/SVG), for phylogenomics.
+- [`exploratory-data-analysis`](./scientific/exploratory-data-analysis/) — Perform comprehensive exploratory data analysis on scientific data files across 200+ file formats. This skill should be used when analyzing any scientific data file to understand its structure, conten...
+- [`flowio`](./scientific/flowio/) — Parse FCS (Flow Cytometry Standard) files v2.0-3.1. Extract events as NumPy arrays, read metadata/channels, convert to CSV/DataFrame, for flow cytometry data preprocessing.
+- [`fluidsim`](./scientific/fluidsim/) — Framework for computational fluid dynamics simulations using Python. Use when running fluid dynamics simulations including Navier-Stokes equations (2D/3D), shallow water equations, stratified flows, o...
+- [`generate-image`](./scientific/generate-image/) — Generate or edit images using AI models (FLUX, Nano Banana 2). Use for general-purpose image generation including photos, illustrations, artwork, visual assets, concept art, and any image that is not...
+- [`geniml`](./scientific/geniml/) — This skill should be used when working with genomic interval data (BED files) for machine learning tasks. Use for training region embeddings (Region2Vec, BEDspace), single-cell ATAC-seq analysis (scEm...
+- [`geomaster`](./scientific/geomaster/) — Comprehensive geospatial science skill covering remote sensing, GIS, spatial analysis, machine learning for earth observation, and 30+ scientific domains. Supports satellite imagery processing (Sentin...
+- [`geopandas`](./scientific/geopandas/) — Python library for working with geospatial vector data including shapefiles, GeoJSON, and GeoPackage files. Use when working with geographic data for spatial analysis, geometric operations, coordinate...
+- [`get-available-resources`](./scientific/get-available-resources/) — This skill should be used at the start of any computationally intensive scientific task to detect and report available system resources (CPU cores, GPUs, memory, disk space). It creates a JSON file wi...
+- [`gget`](./scientific/gget/) — Fast CLI/Python queries to 20+ bioinformatics databases. Use for quick lookups: gene info, BLAST searches, AlphaFold structures, enrichment analysis. Best for interactive exploration, simple queries....
+- [`ginkgo-cloud-lab`](./scientific/ginkgo-cloud-lab/) — Submit and manage protocols on Ginkgo Bioworks Cloud Lab (cloud.ginkgo.bio), a web-based interface for autonomous lab execution on Reconfigurable Automation Carts (RACs). Use when the user wants to ru...
+- [`glycoengineering`](./scientific/glycoengineering/) — Analyze and engineer protein glycosylation. Scan sequences for N-glycosylation sequons (N-X-S/T), predict O-glycosylation hotspots, and access curated glycoengineering tools (NetOGlyc, GlycoShield, Gl...
+- [`gtars`](./scientific/gtars/) — High-performance toolkit for genomic interval analysis in Rust with Python bindings. Use when working with genomic regions, BED files, coverage tracks, overlap detection, tokenization for ML models, o...
+- [`histolab`](./scientific/histolab/) — Lightweight WSI tile extraction and preprocessing. Use for basic slide processing tissue detection, tile extraction, stain normalization for H&E images. Best for simple pipelines, dataset preparation,...
+- [`hypogenic`](./scientific/hypogenic/) — Automated LLM-driven hypothesis generation and testing on tabular datasets. Use when you want to systematically explore hypotheses about patterns in empirical data (e.g., deception detection, content...
+- [`hypothesis-generation`](./scientific/hypothesis-generation/) — Structured hypothesis formulation from observations. Use when you have experimental observations or data and need to formulate testable hypotheses with predictions, propose mechanisms, and design expe...
+- [`imaging-data-commons`](./scientific/imaging-data-commons/) — Query and download public cancer imaging data from NCI Imaging Data Commons using idc-index. Use for accessing large-scale radiology (CT, MR, PET) and pathology datasets for AI training or research. N...
+- [`infographics`](./scientific/infographics/) — Create professional infographics using Nano Banana Pro AI with smart iterative refinement. Uses Gemini 3 Pro for quality review. Integrates research-lookup and web search for accurate data. Supports 1...
+- [`iso-13485-certification`](./scientific/iso-13485-certification/) — Comprehensive toolkit for preparing ISO 13485 certification documentation for medical device Quality Management Systems. Use when users need help with ISO 13485 QMS documentation, including (1) conduc...
+- [`labarchive-integration`](./scientific/labarchive-integration/) — Electronic lab notebook API integration. Access notebooks, manage entries/attachments, backup notebooks, integrate with Protocols.io/Jupyter/REDCap, for programmatic ELN workflows.
+- [`lamindb`](./scientific/lamindb/) — This skill should be used when working with LaminDB, an open-source data framework for biology that makes data queryable, traceable, reproducible, and FAIR. Use when managing biological datasets (scRN...
+- [`latchbio-integration`](./scientific/latchbio-integration/) — Latch platform for bioinformatics workflows. Build pipelines with Latch SDK, @workflow/@task decorators, deploy serverless workflows, LatchFile/LatchDir, Nextflow/Snakemake integration.
+- [`latex-posters`](./scientific/latex-posters/) — Create professional research posters in LaTeX using beamerposter, tikzposter, or baposter. Support for conference presentations, academic posters, and scientific communication. Includes layout design,...
+- [`literature-review`](./scientific/literature-review/) — Conduct comprehensive, systematic literature reviews using multiple academic databases (PubMed, arXiv, bioRxiv, Semantic Scholar, etc.). This skill should be used when conducting systematic literature...
+- [`markdown-mermaid-writing`](./scientific/markdown-mermaid-writing/) — Comprehensive markdown and Mermaid diagram writing skill. Use when creating any scientific document, report, analysis, or visualization. Establishes text-based diagrams as the default documentation st...
+- [`market-research-reports`](./scientific/market-research-reports/) — Generate comprehensive market research reports (50+ pages) in the style of top consulting firms (McKinsey, BCG, Gartner). Features professional LaTeX formatting, extensive visual generation with scien...
+- [`markitdown`](./scientific/markitdown/) — Convert files and office documents to Markdown. Supports PDF, DOCX, PPTX, XLSX, images (with OCR), audio (with transcription), HTML, CSV, JSON, XML, ZIP, YouTube URLs, EPubs and more.
+- [`matchms`](./scientific/matchms/) — Spectral similarity and compound identification for metabolomics. Use for comparing mass spectra, computing similarity scores (cosine, modified cosine), and identifying unknown compounds from spectral...
+- [`matlab`](./scientific/matlab/) — MATLAB and GNU Octave numerical computing for matrix operations, data analysis, visualization, and scientific computing. Use when writing MATLAB/Octave scripts for linear algebra, signal processing, i...
+- [`matplotlib`](./scientific/matplotlib/) — Low-level plotting library for full customization. Use when you need fine-grained control over every plot element, creating novel plot types, or integrating with specific scientific workflows. Export...
+- [`medchem`](./scientific/medchem/) — Medicinal chemistry filters. Apply drug-likeness rules (Lipinski, Veber), PAINS filters, structural alerts, complexity metrics, for compound prioritization and library filtering.
+- [`modal`](./scientific/modal/) — Cloud computing platform for running Python on GPUs and serverless infrastructure. Use when deploying AI/ML models, running GPU-accelerated workloads, serving web endpoints, scheduling batch jobs, or...
+- [`molecular-dynamics`](./scientific/molecular-dynamics/) — Run and analyze molecular dynamics simulations with OpenMM and MDAnalysis. Set up protein/small molecule systems, define force fields, run energy minimization and production MD, analyze trajectories (...
+- [`molfeat`](./scientific/molfeat/) — Molecular featurization for ML (100+ featurizers). ECFP, MACCS, descriptors, pretrained models (ChemBERTa), convert SMILES to features, for QSAR and molecular ML.
+- [`networkx`](./scientific/networkx/) — Comprehensive toolkit for creating, analyzing, and visualizing complex networks and graphs in Python. Use when working with network/graph data structures, analyzing relationships between entities, com...
+- [`neurokit2`](./scientific/neurokit2/) — Comprehensive biosignal processing toolkit for analyzing physiological data including ECG, EEG, EDA, RSP, PPG, EMG, and EOG signals. Use this skill when processing cardiovascular signals, brain activi...
+- [`neuropixels-analysis`](./scientific/neuropixels-analysis/) — Neuropixels neural recording analysis. Load SpikeGLX/OpenEphys data, preprocess, motion correction, Kilosort4 spike sorting, quality metrics, Allen/IBL curation, AI-assisted visual analysis, for Neuro...
+- [`omero-integration`](./scientific/omero-integration/) — Microscopy data management platform. Access images via Python, retrieve datasets, analyze pixels, manage ROIs/annotations, batch processing, for high-content screening and microscopy workflows.
+- [`open-notebook`](./scientific/open-notebook/) — Self-hosted, open-source alternative to Google NotebookLM for AI-powered research and document analysis. Use when organizing research materials into notebooks, ingesting diverse content sources (PDFs,...
+- [`opentrons-integration`](./scientific/opentrons-integration/) — Official Opentrons Protocol API for OT-2 and Flex robots. Use when writing protocols specifically for Opentrons hardware with full access to Protocol API v2 features. Best for production Opentrons pro...
+- [`optimize-for-gpu`](./scientific/optimize-for-gpu/) — GPU-accelerate Python code using CuPy, Numba CUDA, Warp, cuDF, cuML, cuGraph, KvikIO, cuCIM, cuxfilter, cuVS, cuSpatial, and RAFT. Use whenever the user mentions GPU/CUDA/NVIDIA acceleration, or wants...
+- [`paper-lookup`](./scientific/paper-lookup/) — Search 10 academic paper databases via REST APIs for research papers, preprints, and scholarly articles. Covers PubMed, PMC (full text), bioRxiv, medRxiv, arXiv, OpenAlex, Crossref, Semantic Scholar,...
+- [`paperzilla`](./scientific/paperzilla/) — Chat with your agent about projects, recommendations, and canonical papers in Paperzilla. Use when users ask for recent project recommendations, canonical paper details, markdown-based summaries, reco...
+- [`parallel-web`](./scientific/parallel-web/) — All-in-one web toolkit powered by parallel-cli, with a strong emphasis on academic and scientific sources. Use this skill whenever the user needs to search the web, fetch/extract URL content, enrich d...
+- [`pathml`](./scientific/pathml/) — Full-featured computational pathology toolkit. Use for advanced WSI analysis including multiplexed immunofluorescence (CODEX, Vectra), nucleus segmentation, tissue graph construction, and ML model tra...
+- [`pdf`](./scientific/pdf/) — Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rota...
+- [`peer-review`](./scientific/peer-review/) — Structured manuscript/grant review with checklist-based evaluation. Use when writing formal peer reviews with specific criteria methodology assessment, statistical validity, reporting standards compli...
+- [`pennylane`](./scientific/pennylane/) — Hardware-agnostic quantum ML framework with automatic differentiation. Use when training quantum circuits via gradients, building hybrid quantum-classical models, or needing device portability across...
+- [`phylogenetics`](./scientific/phylogenetics/) — Build and analyze phylogenetic trees using MAFFT (multiple alignment), IQ-TREE 2 (maximum likelihood), and FastTree (fast NJ/ML). Visualize with ETE3 or FigTree. For evolutionary analysis, microbial g...
+- [`polars`](./scientific/polars/) — Fast in-memory DataFrame library for datasets that fit in RAM. Use when pandas is too slow but data still fits in memory. Lazy evaluation, parallel execution, Apache Arrow backend. Best for 1-100GB da...
+- [`polars-bio`](./scientific/polars-bio/) — High-performance genomic interval operations and bioinformatics file I/O on Polars DataFrames. Overlap, nearest, merge, coverage, complement, subtract for BED/VCF/BAM/GFF intervals. Streaming, cloud-n...
+- [`pptx`](./scientific/pptx/) — Use this skill any time a .pptx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from a...
+- [`pptx-posters`](./scientific/pptx-posters/) — Create research posters using HTML/CSS that can be exported to PDF or PPTX. Use this skill ONLY when the user explicitly requests PowerPoint/PPTX poster format. For standard research posters, use late...
+- [`primekg`](./scientific/primekg/) — Query the Precision Medicine Knowledge Graph (PrimeKG) for multiscale biological data including genes, drugs, diseases, phenotypes, and more.
+- [`protocolsio-integration`](./scientific/protocolsio-integration/) — Integration with protocols.io API for managing scientific protocols. This skill should be used when working with protocols.io to search, create, update, or publish protocols; manage protocol steps and...
+- [`pufferlib`](./scientific/pufferlib/) — High-performance reinforcement learning framework optimized for speed and scale. Use when you need fast parallel training, vectorized environments, multi-agent systems, or integration with game enviro...
+- [`pydeseq2`](./scientific/pydeseq2/) — Differential gene expression analysis (Python DESeq2). Identify DE genes from bulk RNA-seq counts, Wald tests, FDR correction, volcano/MA plots, for RNA-seq analysis.
+- [`pydicom`](./scientific/pydicom/) — Python library for working with DICOM (Digital Imaging and Communications in Medicine) files. Use this skill when reading, writing, or modifying medical imaging data in DICOM format, extracting pixel...
+- [`pyhealth`](./scientific/pyhealth/) — Comprehensive healthcare AI toolkit for developing, testing, and deploying machine learning models with clinical data. This skill should be used when working with electronic health records (EHR), clin...
+- [`pylabrobot`](./scientific/pylabrobot/) — Vendor-agnostic lab automation framework. Use when controlling multiple equipment types (Hamilton, Tecan, Opentrons, plate readers, pumps) or needing unified programming across different vendors. Best...
+- [`pymatgen`](./scientific/pymatgen/) — Materials science toolkit. Crystal structures (CIF, POSCAR), phase diagrams, band structure, DOS, Materials Project integration, format conversion, for computational materials science.
+- [`pymc`](./scientific/pymc/) — Bayesian modeling with PyMC. Build hierarchical models, MCMC (NUTS), variational inference, LOO/WAIC comparison, posterior checks, for probabilistic programming and inference.
+- [`pymoo`](./scientific/pymoo/) — Multi-objective optimization framework. NSGA-II, NSGA-III, MOEA/D, Pareto fronts, constraint handling, benchmarks (ZDT, DTLZ), for engineering design and optimization problems.
+- [`pyopenms`](./scientific/pyopenms/) — Complete mass spectrometry analysis platform. Use for proteomics workflows feature detection, peptide identification, protein quantification, and complex LC-MS/MS pipelines. Supports extensive file fo...
+- [`pysam`](./scientific/pysam/) — Genomic file toolkit. Read/write SAM/BAM/CRAM alignments, VCF/BCF variants, FASTA/FASTQ sequences, extract regions, calculate coverage, for NGS data processing pipelines.
+- [`pytdc`](./scientific/pytdc/) — Therapeutics Data Commons. AI-ready drug discovery datasets (ADME, toxicity, DTI), benchmarks, scaffold splits, molecular oracles, for therapeutic ML and pharmacological prediction.
+- [`pytorch-lightning`](./scientific/pytorch-lightning/) — Deep learning framework (PyTorch Lightning). Organize PyTorch code into LightningModules, configure Trainers for multi-GPU/TPU, implement data pipelines, callbacks, logging (W&B, TensorBoard), distrib...
+- [`pyzotero`](./scientific/pyzotero/) — Interact with Zotero reference management libraries using the pyzotero Python client. Retrieve, create, update, and delete items, collections, tags, and attachments via the Zotero Web API v3. Use this...
+- [`qiskit`](./scientific/qiskit/) — IBM quantum computing framework. Use when targeting IBM Quantum hardware, working with Qiskit Runtime for production workloads, or needing IBM optimization tools. Best for IBM hardware execution, quan...
+- [`qutip`](./scientific/qutip/) — Quantum physics simulation library for open quantum systems. Use when studying master equations, Lindblad dynamics, decoherence, quantum optics, or cavity QED. Best for physics research, open system d...
+- [`rdkit`](./scientific/rdkit/) — Cheminformatics toolkit for fine-grained molecular control. SMILES/SDF parsing, descriptors (MW, LogP, TPSA), fingerprints, substructure search, 2D/3D generation, similarity, reactions. For standard w...
+- [`research-grants`](./scientific/research-grants/) — Write competitive research proposals for NSF, NIH, DOE, DARPA, and Taiwan NSTC. Agency-specific formatting, review criteria, budget preparation, broader impacts, significance statements, innovation na...
+- [`research-lookup`](./scientific/research-lookup/) — Look up current research information using parallel-cli search (primary, fast web search), the Parallel Chat API (deep research), or Perplexity sonar-pro-search (academic paper searches). Automaticall...
+- [`rowan`](./scientific/rowan/) — Rowan is a cloud-native molecular modeling and medicinal-chemistry workflow platform with a Python API. Use for pKa and macropKa prediction, conformer and tautomer ensembles, docking and analogue dock...
+- [`scanpy`](./scientific/scanpy/) — Standard single-cell RNA-seq analysis pipeline. Use for QC, normalization, dimensionality reduction (PCA/UMAP/t-SNE), clustering, differential expression, and visualization. Best for exploratory scRNA...
+- [`scholar-evaluation`](./scientific/scholar-evaluation/) — Systematically evaluate scholarly work using the ScholarEval framework, providing structured assessment across research quality dimensions including problem formulation, methodology, analysis, and wri...
+- [`scientific-brainstorming`](./scientific/scientific-brainstorming/) — Creative research ideation and exploration. Use for open-ended brainstorming sessions, exploring interdisciplinary connections, challenging assumptions, or identifying research gaps. Best for early-st...
+- [`scientific-critical-thinking`](./scientific/scientific-critical-thinking/) — Evaluate scientific claims and evidence quality. Use for assessing experimental design validity, identifying biases and confounders, applying evidence grading frameworks (GRADE, Cochrane Risk of Bias)...
+- [`scientific-schematics`](./scientific/scientific-schematics/) — Create publication-quality scientific diagrams using Nano Banana 2 AI with smart iterative refinement. Uses Gemini 3.1 Pro Preview for quality review. Only regenerates if quality is below threshold fo...
+- [`scientific-slides`](./scientific/scientific-slides/) — Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference presentations, seminar talks, research presentations, thesis defense slides, or any scientific...
+- [`scientific-visualization`](./scientific/scientific-visualization/) — Meta-skill for publication-ready figures. Use when creating journal submission figures requiring multi-panel layouts, significance annotations, error bars, colorblind-safe palettes, and specific journ...
+- [`scientific-writing`](./scientific/scientific-writing/) — Core skill for the deep research and writing tool. Write scientific manuscripts in full paragraphs (never bullet points). Use two-stage process with (1) section outlines with key points using research...
+- [`scikit-bio`](./scientific/scikit-bio/) — Biological data toolkit. Sequence analysis, alignments, phylogenetic trees, diversity metrics (alpha/beta, UniFrac), ordination (PCoA), PERMANOVA, FASTA/Newick I/O, for microbiome analysis.
+- [`scikit-learn`](./scientific/scikit-learn/) — Machine learning in Python with scikit-learn. Use when working with supervised learning (classification, regression), unsupervised learning (clustering, dimensionality reduction), model evaluation, hy...
+- [`scikit-survival`](./scientific/scikit-survival/) — Comprehensive toolkit for survival analysis and time-to-event modeling in Python using scikit-survival. Use this skill when working with censored survival data, performing time-to-event analysis, fitt...
+- [`scvelo`](./scientific/scvelo/) — RNA velocity analysis with scVelo. Estimate cell state transitions from unspliced/spliced mRNA dynamics, infer trajectory directions, compute latent time, and identify driver genes in single-cell RNA-...
+- [`scvi-tools`](./scientific/scvi-tools/) — Deep generative models for single-cell omics. Use when you need probabilistic batch correction (scVI), transfer learning, differential expression with uncertainty, or multi-modal integration (TOTALVI,...
+- [`seaborn`](./scientific/seaborn/) — Statistical visualization with pandas integration. Use for quick exploration of distributions, relationships, and categorical comparisons with attractive defaults. Best for box plots, violin plots, pa...
+- [`shap`](./scientific/shap/) — Model interpretability and explainability using SHAP (SHapley Additive exPlanations). Use this skill when explaining machine learning model predictions, computing feature importance, generating SHAP p...
+- [`simpy`](./scientific/simpy/) — Process-based discrete-event simulation framework in Python. Use this skill when building simulations of systems with processes, queues, resources, and time-based events such as manufacturing systems,...
+- [`stable-baselines3`](./scientific/stable-baselines3/) — Production-ready reinforcement learning algorithms (PPO, SAC, DQN, TD3, DDPG, A2C) with scikit-learn-like API. Use for standard RL experiments, quick prototyping, and well-documented algorithm impleme...
+- [`statistical-analysis`](./scientific/statistical-analysis/) — Guided statistical analysis with test selection and reporting. Use when you need help choosing appropriate tests for your data, assumption checking, power analysis, and APA-formatted results. Best for...
+- [`statsmodels`](./scientific/statsmodels/) — Statistical models library for Python. Use when you need specific model classes (OLS, GLM, mixed models, ARIMA) with detailed diagnostics, residuals, and inference. Best for econometrics, time series,...
+- [`sympy`](./scientific/sympy/) — Use this skill when working with symbolic mathematics in Python. This skill should be used for symbolic computation tasks including solving equations algebraically, performing calculus operations (der...
+- [`tiledbvcf`](./scientific/tiledbvcf/) — Efficient storage and retrieval of genomic variant data using TileDB. Scalable VCF/BCF ingestion, incremental sample addition, compressed storage, parallel queries, and export capabilities for populat...
+- [`timesfm-forecasting`](./scientific/timesfm-forecasting/) — Zero-shot time series forecasting with Google's TimesFM foundation model. Use for any univariate time series (sales, sensors, energy, vitals, weather) without training a custom model. Supports CSV/Dat...
+- [`torch-geometric`](./scientific/torch-geometric/) — Guide for building Graph Neural Networks with PyTorch Geometric (PyG). Use this skill whenever the user asks about graph neural networks, GNNs, node classification, link prediction, graph classificati...
+- [`torchdrug`](./scientific/torchdrug/) — PyTorch-native graph neural networks for molecules and proteins. Use when building custom GNN architectures for drug discovery, protein modeling, or knowledge graph reasoning. Best for custom model de...
+- [`transformers`](./scientific/transformers/) — This skill should be used when working with pre-trained transformer models for natural language processing, computer vision, audio, or multimodal tasks. Use for text generation, classification, questi...
+- [`treatment-plans`](./scientific/treatment-plans/) — Generate concise (3-4 page), focused medical treatment plans in LaTeX/PDF format for all clinical specialties. Supports general medical treatment, rehabilitation therapy, mental health care, chronic d...
+- [`umap-learn`](./scientific/umap-learn/) — UMAP dimensionality reduction. Fast nonlinear manifold learning for 2D/3D visualization, clustering preprocessing (HDBSCAN), supervised/parametric UMAP, for high-dimensional data.
+- [`usfiscaldata`](./scientific/usfiscaldata/) — Query the U.S. Treasury Fiscal Data API for federal financial data including national debt, government spending, revenue, interest rates, exchange rates, and savings bonds. Access 54 datasets and 182...
+- [`vaex`](./scientific/vaex/) — Use this skill for processing and analyzing large tabular datasets (billions of rows) that exceed available RAM. Vaex excels at out-of-core DataFrame operations, lazy evaluation, fast aggregations, ef...
+- [`venue-templates`](./scientific/venue-templates/) — Access comprehensive LaTeX templates, formatting requirements, and submission guidelines for major scientific publication venues (Nature, Science, PLOS, IEEE, ACM), academic conferences (NeurIPS, ICML...
+- [`what-if-oracle`](./scientific/what-if-oracle/) — Run structured What-If scenario analysis with multi-branch possibility exploration. Use this skill when the user asks speculative questions like "what if...", "what would happen if...", "what are the...
+- [`xlsx`](./scientific/xlsx/) — Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .csv, or .tsv file (e.g., add...
+- [`zarr-python`](./scientific/zarr-python/) — Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS integration, NumPy/Dask/Xarray compatible, for large-scale scientific computing pipelines.
+
+### Trail of Bits Security Skills (72)
+
+_See [`./trailofbits/`](./trailofbits/) — [upstream](https://github.com/trailofbits/skills)_
+
+- [`address-sanitizer`](./trailofbits/address-sanitizer/) — >
+- [`aflpp`](./trailofbits/aflpp/) — >
+- [`agentic-actions-auditor`](./trailofbits/agentic-actions-auditor/) — Audits GitHub Actions workflows for security vulnerabilities in AI agent integrations including Claude Code Action, Gemini CLI, OpenAI Codex, and GitHub AI Inference. Detects attack vectors where atta...
+- [`algorand-vulnerability-scanner`](./trailofbits/algorand-vulnerability-scanner/) — Scans Algorand smart contracts for 11 common vulnerabilities including rekeying attacks, unchecked transaction fees, missing field validations, and access control issues. Use when auditing Algorand pr...
+- [`ask-questions-if-underspecified`](./trailofbits/ask-questions-if-underspecified/) — Clarify requirements before implementing. Use when serious doubts arise.
+- [`atheris`](./trailofbits/atheris/) — >
+- [`audit-augmentation`](./trailofbits/audit-augmentation/) — >
+- [`audit-context-building`](./trailofbits/audit-context-building/) — Enables ultra-granular, line-by-line code analysis to build deep architectural context before vulnerability or bug finding.
+- [`audit-prep-assistant`](./trailofbits/audit-prep-assistant/) — Prepares codebases for security review using Trail of Bits' checklist. Helps set review goals, runs static analysis tools, increases test coverage, removes dead code, ensures accessibility, and genera...
+- [`burpsuite-project-parser`](./trailofbits/burpsuite-project-parser/) — Searches and explores Burp Suite project files (.burp) from the command line. Use when searching response headers or bodies with regex patterns, extracting security audit findings, dumping proxy histo...
+- [`cairo-vulnerability-scanner`](./trailofbits/cairo-vulnerability-scanner/) — Scans Cairo/StarkNet smart contracts for 6 critical vulnerabilities including felt252 arithmetic overflow, L1-L2 messaging issues, address conversion problems, and signature replay. Use when auditing...
+- [`cargo-fuzz`](./trailofbits/cargo-fuzz/) — >
+- [`claude-in-chrome-troubleshooting`](./trailofbits/claude-in-chrome-troubleshooting/) — Diagnose and fix Claude in Chrome MCP extension connectivity issues. Use when mcp__claude-in-chrome__* tools fail, return "Browser extension is not connected", or behave erratically.
+- [`code-maturity-assessor`](./trailofbits/code-maturity-assessor/) — Systematic code maturity assessment using Trail of Bits' 9-category framework. Analyzes codebase for arithmetic safety, auditing practices, access controls, complexity, decentralization, documentation...
+- [`codeql`](./trailofbits/codeql/) — >-
+- [`constant-time-analysis`](./trailofbits/constant-time-analysis/) — Detects timing side-channel vulnerabilities in cryptographic code. Use when implementing or reviewing crypto code, encountering division on secrets, secret-dependent branches, or constant-time program...
+- [`constant-time-testing`](./trailofbits/constant-time-testing/) — >
+- [`cosmos-vulnerability-scanner`](./trailofbits/cosmos-vulnerability-scanner/) — Scans Cosmos SDK blockchain modules and CosmWasm contracts for consensus-critical vulnerabilities — chain halts, fund loss, state divergence. 25 core + 16 IBC + 10 EVM + 3 CosmWasm patterns. Use when...
+- [`coverage-analysis`](./trailofbits/coverage-analysis/) — >
+- [`crypto-protocol-diagram`](./trailofbits/crypto-protocol-diagram/) — Extracts protocol message flow from source code, RFCs, academic papers, pseudocode, informal prose, ProVerif (.pv), or Tamarin (.spthy) models and generates Mermaid sequenceDiagrams with cryptographic...
+- [`debug-buttercup`](./trailofbits/debug-buttercup/) — >
+- [`designing-workflow-skills`](./trailofbits/designing-workflow-skills/) — >-
+- [`devcontainer-setup`](./trailofbits/devcontainer-setup/) — Creates devcontainers with Claude Code, language-specific tooling (Python/Node/Rust/Go), and persistent volumes. Use when adding devcontainer support to a project, setting up isolated development envi...
+- [`diagramming-code`](./trailofbits/diagramming-code/) — >
+- [`differential-review`](./trailofbits/differential-review/) — >
+- [`dimensional-analysis`](./trailofbits/dimensional-analysis/) — Annotates codebases with dimensional analysis comments documenting units, dimensions, and decimal scaling. Use when someone asks to annotate units in a codebase, perform a dimensional analysis, or fin...
+- [`dwarf-expert`](./trailofbits/dwarf-expert/) — Provides expertise for analyzing DWARF debug files and understanding the DWARF debug format/standard (v3-v5). Triggers when understanding DWARF information, interacting with DWARF files, answering DWA...
+- [`entry-point-analyzer`](./trailofbits/entry-point-analyzer/) — Analyzes smart contract codebases to identify state-changing entry points for security auditing. Detects externally callable functions that modify state, categorizes them by access level (public, admi...
+- [`firebase-apk-scanner`](./trailofbits/firebase-apk-scanner/) — Scans Android APKs for Firebase security misconfigurations including open databases, storage buckets, authentication issues, and exposed cloud functions. Use when analyzing APK files for Firebase vuln...
+- [`fp-check`](./trailofbits/fp-check/) — Systematically verifies suspected security bugs to eliminate false positives. Produces TRUE POSITIVE or FALSE POSITIVE verdicts with documented evidence for each bug.
+- [`fuzzing-dictionary`](./trailofbits/fuzzing-dictionary/) — >
+- [`fuzzing-obstacles`](./trailofbits/fuzzing-obstacles/) — >
+- [`genotoxic`](./trailofbits/genotoxic/) — Graph-informed mutation testing triage. Parses codebases with Trailmark, runs mutation testing and necessist, then uses survived mutants, unnecessary test statements, and call graph data to identify f...
+- [`git-cleanup`](./trailofbits/git-cleanup/) — Safely analyzes and cleans up local git branches and worktrees by categorizing them as merged, squash-merged, superseded, or active work.
+- [`graph-evolution`](./trailofbits/graph-evolution/) — >
+- [`guidelines-advisor`](./trailofbits/guidelines-advisor/) — Smart contract development advisor based on Trail of Bits' best practices. Analyzes codebase to generate documentation/specifications, review architecture, check upgradeability patterns, assess implem...
+- [`harness-writing`](./trailofbits/harness-writing/) — >
+- [`insecure-defaults`](./trailofbits/insecure-defaults/) — Detects fail-open insecure defaults (hardcoded secrets, weak auth, permissive security) that allow apps to run insecurely in production. Use when auditing security, reviewing config management, or ana...
+- [`interpreting-culture-index`](./trailofbits/interpreting-culture-index/) — Interprets Culture Index (CI) surveys, behavioral profiles, and personality assessment data. Supports individual profile interpretation, team composition analysis (gas/brake/glue), burnout detection,...
+- [`let-fate-decide`](./trailofbits/let-fate-decide/) — Draws 4 Tarot cards to inject entropy into planning when prompts are vague, ambiguous, or casually delegated. Interprets the spread to guide next steps. Use when the user says 'let fate decide', 'YOLO...
+- [`libafl`](./trailofbits/libafl/) — >
+- [`libfuzzer`](./trailofbits/libfuzzer/) — >
+- [`mermaid-to-proverif`](./trailofbits/mermaid-to-proverif/) — Translates Mermaid sequenceDiagrams describing cryptographic protocols into ProVerif formal verification models (.pv files). Use when generating a ProVerif model, formally verifying a protocol, conver...
+- [`modern-python`](./trailofbits/modern-python/) — Configures Python projects with modern tooling (uv, ruff, ty). Use when creating projects, writing standalone scripts, or migrating from pip/Poetry/mypy/black.
+- [`mutation-testing`](./trailofbits/mutation-testing/) — Configures mewt or muton mutation testing campaigns — scopes targets, tunes timeouts, and optimizes long-running runs. Use when the user mentions mewt, muton, mutation testing, or wants to configure o...
+- [`ossfuzz`](./trailofbits/ossfuzz/) — >
+- [`property-based-testing`](./trailofbits/property-based-testing/) — Provides guidance for property-based testing across multiple languages and smart contracts. Use when writing tests, reviewing code with serialization/validation/parsing patterns, designing features, o...
+- [`ruzzy`](./trailofbits/ruzzy/) — >
+- [`sarif-parsing`](./trailofbits/sarif-parsing/) — >-
+- [`seatbelt-sandboxer`](./trailofbits/seatbelt-sandboxer/) — Generates minimal macOS Seatbelt sandbox configurations. Use when sandboxing, isolating, or restricting macOS applications with allowlist-based profiles.
+- [`second-opinion`](./trailofbits/second-opinion/) — Runs external LLM code reviews (OpenAI Codex or Google Gemini CLI) on uncommitted changes, branch diffs, or specific commits. Use when the user asks for a second opinion, external review, codex review...
+- [`secure-workflow-guide`](./trailofbits/secure-workflow-guide/) — Guides through Trail of Bits' 5-step secure development workflow. Runs Slither scans, checks special features (upgradeability/ERC conformance/token integration), generates visual security diagrams, he...
+- [`semgrep`](./trailofbits/semgrep/) — >-
+- [`semgrep-rule-creator`](./trailofbits/semgrep-rule-creator/) — Creates custom Semgrep rules for detecting security vulnerabilities, bug patterns, and code patterns. Use when writing Semgrep rules or building custom static analysis detections.
+- [`semgrep-rule-variant-creator`](./trailofbits/semgrep-rule-variant-creator/) — Creates language variants of existing Semgrep rules. Use when porting a Semgrep rule to specified target languages. Takes an existing rule and target languages as input, produces independent rule+test...
+- [`sharp-edges`](./trailofbits/sharp-edges/) — Identifies error-prone APIs, dangerous configurations, and footgun designs that enable security mistakes. Use when reviewing API designs, configuration schemas, cryptographic library ergonomics, or ev...
+- [`skill-improver`](./trailofbits/skill-improver/) — Iteratively reviews and fixes Claude Code skill quality issues until they meet standards. Runs automated fix-review cycles using the skill-reviewer agent. Use to fix skill quality issues, improve skil...
+- [`solana-vulnerability-scanner`](./trailofbits/solana-vulnerability-scanner/) — Scans Solana programs for 6 critical vulnerabilities including arbitrary CPI, improper PDA validation, missing signer/ownership checks, and sysvar spoofing. Use when auditing Solana/Anchor programs.
+- [`spec-to-code-compliance`](./trailofbits/spec-to-code-compliance/) — Verifies code implements exactly what documentation specifies for blockchain audits. Use when comparing code against whitepapers, finding gaps between specs and implementation, or performing complianc...
+- [`substrate-vulnerability-scanner`](./trailofbits/substrate-vulnerability-scanner/) — Scans Substrate/Polkadot pallets for 7 critical vulnerabilities including arithmetic overflow, panic DoS, incorrect weights, and bad origin checks. Use when auditing Substrate runtimes or FRAME pallet...
+- [`supply-chain-risk-auditor`](./trailofbits/supply-chain-risk-auditor/) — Identifies dependencies at heightened risk of exploitation or takeover. Use when assessing supply chain attack surface, evaluating dependency health, or scoping security engagements.
+- [`testing-handbook-generator`](./trailofbits/testing-handbook-generator/) — >
+- [`token-integration-analyzer`](./trailofbits/token-integration-analyzer/) — Token integration and implementation analyzer based on Trail of Bits' token integration checklist. Analyzes token implementations for ERC20/ERC721 conformity, checks for 20+ weird token patterns, asse...
+- [`ton-vulnerability-scanner`](./trailofbits/ton-vulnerability-scanner/) — Scans TON (The Open Network) smart contracts for 3 critical vulnerabilities including integer-as-boolean misuse, fake Jetton contracts, and forward TON without gas checks. Use when auditing FunC contr...
+- [`trailmark`](./trailofbits/trailmark/) — Builds and queries multi-language source code graphs for security analysis. Includes pre-analysis passes for blast radius, taint propagation, privilege boundaries, and entry point enumeration. Use whe...
+- [`trailmark-structural`](./trailofbits/trailmark-structural/) — Runs full Trailmark structural analysis on Trailmark 0.2.x by building a graph, running `preanalysis()`, and reporting hotspots, taint, blast radius, privilege boundaries, and attack surface. Use when...
+- [`trailmark-summary`](./trailofbits/trailmark-summary/) — Runs a Trailmark summary analysis on a codebase. Returns auto-detected languages, entry point count, and dependency list. Use when vivisect or galvanize needs a quick structural overview. Triggers: tr...
+- [`variant-analysis`](./trailofbits/variant-analysis/) — Find similar vulnerabilities and bugs across codebases using pattern-based analysis. Use when hunting bug variants, building CodeQL/Semgrep queries, analyzing security vulnerabilities, or performing s...
+- [`vector-forge`](./trailofbits/vector-forge/) — Mutation-driven test vector generation. Finds implementations of a cryptographic algorithm or protocol, runs mutation testing to identify escaped mutants, then generates new test vectors that delibera...
+- [`wycheproof`](./trailofbits/wycheproof/) — >
+- [`yara-rule-authoring`](./trailofbits/yara-rule-authoring/) — >
+- [`zeroize-audit`](./trailofbits/zeroize-audit/) — Detects missing zeroization of sensitive data in source code and identifies zeroization removed by compiler optimizations, with assembly-level analysis, and control-flow verification. Use for auditing...
+
+### Expo Skills (13)
+
+_See [`./expo/`](./expo/) — [upstream](https://github.com/expo/skills)_
+
+- [`building-native-ui`](./expo/building-native-ui/) — Complete guide for building beautiful apps with Expo Router. Covers fundamentals, styling, components, navigation, animations, patterns, and native tabs.
+- [`eas-update-insights`](./expo/eas-update-insights/) — Check the health of published EAS Updates: crash rates, install/launch counts, unique users, payload size, and the split between embedded and OTA users per channel. Use when the user asks how an updat...
+- [`expo-api-routes`](./expo/expo-api-routes/) — Guidelines for creating API routes in Expo Router with EAS Hosting
+- [`expo-cicd-workflows`](./expo/expo-cicd-workflows/) — Helps understand and write EAS workflow YAML files for Expo projects. Use this skill when the user asks about CI/CD or workflows in an Expo or EAS context, mentions .eas/workflows/, or wants help with...
+- [`expo-deployment`](./expo/expo-deployment/) — Deploying Expo apps to iOS App Store, Android Play Store, web hosting, and API routes
+- [`expo-dev-client`](./expo/expo-dev-client/) — Build and distribute Expo development clients locally or via TestFlight
+- [`expo-module`](./expo/expo-module/) — Guide for writing Expo native modules and views using the Expo Modules API (Swift, Kotlin, TypeScript). Covers module definition DSL, native views, shared objects, config plugins, lifecycle hooks, aut...
+- [`expo-tailwind-setup`](./expo/expo-tailwind-setup/) — Set up Tailwind CSS v4 in Expo with react-native-css and NativeWind v5 for universal styling
+- [`expo-ui-jetpack-compose`](./expo/expo-ui-jetpack-compose/) — `@expo/ui/jetpack-compose` package lets you use Jetpack Compose Views and modifiers in your app.
+- [`expo-ui-swiftui`](./expo/expo-ui-swiftui/) — `@expo/ui/swift-ui` package lets you use SwiftUI Views and modifiers in your app.
+- [`native-data-fetching`](./expo/native-data-fetching/) — Use when implementing or debugging ANY network request, API call, or data fetching. Covers fetch API, React Query, SWR, error handling, caching, offline support, and Expo Router data loaders (`useLoad...
+- [`upgrading-expo`](./expo/upgrading-expo/) — Guidelines for upgrading Expo SDK versions and fixing dependency issues
+- [`use-dom`](./expo/use-dom/) — Use Expo DOM components to run web code in a webview on native and as-is on web. Migrate web code to native incrementally.
+
+### HashiCorp Agent Skills (16)
+
+_See [`./hashicorp/`](./hashicorp/) — [upstream](https://github.com/hashicorp/agent-skills)_
+
+- [`aws-ami-builder`](./hashicorp/aws-ami-builder/) — Build Amazon Machine Images (AMIs) with Packer using the amazon-ebs builder. Use when creating custom AMIs for EC2 instances.
+- [`azure-image-builder`](./hashicorp/azure-image-builder/) — Build Azure managed images and Azure Compute Gallery images with Packer. Use when creating custom images for Azure VMs.
+- [`azure-verified-modules`](./hashicorp/azure-verified-modules/) — Azure Verified Modules (AVM) requirements and best practices for developing certified Azure Terraform modules. Use when creating or reviewing Azure modules that need AVM certification.
+- [`new-terraform-provider`](./hashicorp/new-terraform-provider/) — Use this when scaffolding a new Terraform provider.
+- [`provider-actions`](./hashicorp/provider-actions/) — Implement Terraform Provider actions using the Plugin Framework. Use when developing imperative operations that execute at lifecycle events (before/after create, update, destroy).
+- [`provider-docs`](./hashicorp/provider-docs/) — Create, update, and review Terraform provider documentation for Terraform Registry using HashiCorp-recommended patterns, tfplugindocs templates, and schema descriptions. Use when adding or changing pr...
+- [`provider-resources`](./hashicorp/provider-resources/) — Implement Terraform Provider resources and data sources using the Plugin Framework. Use when developing CRUD operations, schema design, state management, and acceptance testing for provider resources.
+- [`provider-test-patterns`](./hashicorp/provider-test-patterns/) — >-
+- [`push-to-registry`](./hashicorp/push-to-registry/) — Push Packer build metadata to HCP Packer registry for tracking and managing image lifecycle. Use when integrating Packer builds with HCP Packer for version control and governance.
+- [`refactor-module`](./hashicorp/refactor-module/) — Transform monolithic Terraform configurations into reusable, maintainable modules following HashiCorp's module design principles and community best practices.
+- [`run-acceptance-tests`](./hashicorp/run-acceptance-tests/) — Guide for running acceptance tests for a Terraform provider. Use this when asked to run an acceptance test or to run a test with the prefix `TestAcc`.
+- [`terraform-search-import`](./hashicorp/terraform-search-import/) — Discover existing cloud resources using Terraform Search queries and bulk import them into Terraform management. Use when bringing unmanaged infrastructure under Terraform control, auditing cloud reso...
+- [`terraform-stacks`](./hashicorp/terraform-stacks/) — Comprehensive guide for working with HashiCorp Terraform Stacks. Use when creating, modifying, or validating Terraform Stack configurations (.tfcomponent.hcl, .tfdeploy.hcl files), working with stack...
+- [`terraform-style-guide`](./hashicorp/terraform-style-guide/) — Generate Terraform HCL code following HashiCorp's official style conventions and best practices. Use when writing, reviewing, or generating Terraform configurations.
+- [`terraform-test`](./hashicorp/terraform-test/) — Comprehensive guide for writing and running Terraform tests. Use when creating test files (.tftest.hcl), writing test scenarios with run blocks, validating infrastructure behavior with assertions, moc...
+- [`windows-builder`](./hashicorp/windows-builder/) — Build Windows images with Packer using WinRM communicator and PowerShell provisioners. Use when creating Windows AMIs, Azure images, or VMware templates.
