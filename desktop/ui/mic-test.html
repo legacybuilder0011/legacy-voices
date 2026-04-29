@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pluto Mic Test</title>
+<style>
+  *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+  html,body {
+    width:100%; min-height:100%;
+    background: radial-gradient(ellipse at top, #0a1220 0%, #04060c 70%);
+    font-family: -apple-system, system-ui, "Helvetica Neue", sans-serif;
+    color:#cfe8ff; padding: 32px;
+  }
+  h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+  .sub { opacity: 0.55; font-size: 14px; margin-top: 6px; margin-bottom: 24px; }
+
+  .level {
+    height: 10px; border-radius: 6px; overflow: hidden;
+    background: rgba(120,200,255,0.08); margin: 12px 0 24px;
+    position: relative;
+  }
+  .level > .bar {
+    position: absolute; inset: 0 100% 0 0;
+    background: linear-gradient(90deg, #4cc8ff 0%, #8ce0ff 100%);
+    transition: right 60ms linear;
+  }
+  .level > .peak {
+    position: absolute; top: 0; bottom: 0; width: 2px;
+    background: rgba(255,255,255,0.7);
+    transition: left 100ms linear;
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .card {
+    background: rgba(120,200,255,0.04);
+    border: 1px solid rgba(120,200,255,0.10);
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .card .k {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    opacity: 0.5; margin-bottom: 8px;
+  }
+  .card .v { font-size: 22px; font-weight: 500; }
+
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 16px 0; }
+  button, select {
+    background: rgba(120,200,255,0.06);
+    border: 1px solid rgba(120,200,255,0.18);
+    color: #cfe8ff; font: inherit; padding: 10px 16px; border-radius: 10px;
+    cursor: pointer; transition: background 120ms ease, border-color 120ms ease;
+  }
+  button:hover, select:hover { background: rgba(120,200,255,0.10); border-color: rgba(140,220,255,0.4); }
+  button.primary { border-color: rgba(140,220,255,0.5); background: rgba(140,220,255,0.10); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  label.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; opacity: 0.85; }
+
+  .banner {
+    border-radius: 10px; padding: 14px 16px; margin: 12px 0;
+    display: none; font-size: 13px; line-height: 1.55;
+  }
+  .banner.warn  { display: block; background: rgba(255,180,80,0.10); border: 1px solid rgba(255,180,80,0.35); color: #ffd9a3; }
+  .banner.error { display: block; background: rgba(255,90,100,0.10); border: 1px solid rgba(255,90,100,0.35); color: #ffb3b8; }
+  .banner.info  { display: block; background: rgba(120,200,255,0.08); border: 1px solid rgba(120,200,255,0.25); color: #b8dcff; }
+
+  pre#log {
+    background: rgba(0,0,0,0.4); border: 1px solid rgba(120,200,255,0.10);
+    border-radius: 10px; padding: 12px 14px; font-family: ui-monospace, monospace;
+    font-size: 12px; line-height: 1.55; max-height: 240px; overflow: auto;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .pill {
+    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: rgba(120,200,255,0.10); margin-left: 8px;
+  }
+  .pill.ok   { background: rgba(120,255,170,0.14); color: #a8ffcc; }
+  .pill.bad  { background: rgba(255,120,130,0.14); color: #ffb3b8; }
+  .pill.warn { background: rgba(255,200,120,0.14); color: #ffd9a3; }
+</style>
+</head>
+<body>
+  <h1>Pluto Mic Test</h1>
+  <div class="sub">Raw microphone, Silero VAD, and Vosk wake word only. No STT and no Pluto integration.</div>
+
+  <div class="level"><div class="bar" id="lvl-bar"></div><div class="peak" id="lvl-peak"></div></div>
+
+  <div class="row">
+    <button id="start" class="primary">Start</button>
+    <button id="stop" disabled>Stop</button>
+    <select id="device" title="Input device"></select>
+    <label class="toggle"><input type="checkbox" id="raw" checked>Raw mic (disable AEC / NS / AGC)</label>
+  </div>
+
+  <div id="banner-context" class="banner"></div>
+  <div id="banner-silence" class="banner"></div>
+
+  <div class="grid">
+    <div class="card"><div class="k">Status</div>           <div class="v" id="m-status">Idle</div></div>
+    <div class="card"><div class="k">Input</div>            <div class="v" id="m-input">—</div></div>
+    <div class="card"><div class="k">Frames</div>           <div class="v" id="m-frames">0</div></div>
+    <div class="card"><div class="k">RMS</div>              <div class="v" id="m-rms">0.0000</div></div>
+    <div class="card"><div class="k">VAD</div>              <div class="v" id="m-vad">Not loaded</div></div>
+    <div class="card"><div class="k">Speech probability</div><div class="v" id="m-prob">0.0000</div></div>
+    <div class="card"><div class="k">Wake word</div>        <div class="v" id="m-wake">Awaiting "hey pluto"</div></div>
+    <div class="card"><div class="k">Trial score</div>      <div class="v" id="m-score">0 / 3</div></div>
+  </div>
+
+  <div class="row">
+    <button id="trial-wake">Next trial: "hey pluto"</button>
+    <button id="trial-other">Next trial: other speech</button>
+    <button id="trial-reset">Reset trials</button>
+  </div>
+
+  <pre id="log"></pre>
+
+<script type="module">
+  // ---------- Logging ----------
+  const logEl = document.getElementById('log');
+  const log = (msg) => {
+    const ts = new Date().toLocaleTimeString();
+    logEl.textContent += `[${ts}] ${msg}\n`;
+    logEl.scrollTop = logEl.scrollHeight;
+  };
+
+  // ---------- DOM refs ----------
+  const $ = (id) => document.getElementById(id);
+  const ui = {
+    bar: $('lvl-bar'), peak: $('lvl-peak'),
+    start: $('start'), stop: $('stop'),
+    device: $('device'), raw: $('raw'),
+    status: $('m-status'), input: $('m-input'),
+    frames: $('m-frames'), rms: $('m-rms'),
+    vad: $('m-vad'), prob: $('m-prob'),
+    wake: $('m-wake'), score: $('m-score'),
+    bannerCtx: $('banner-context'), bannerSil: $('banner-silence'),
+    trialWake: $('trial-wake'), trialOther: $('trial-other'), trialReset: $('trial-reset'),
+  };
+
+  const setBanner = (el, kind, html) => {
+    el.className = 'banner ' + (kind || '');
+    el.innerHTML = html || '';
+  };
+
+  // ---------- State ----------
+  const state = {
+    ac: null, stream: null, source: null, worklet: null, analyser: null,
+    sampleRate: 0, frames: 0,
+    rms: 0, peak: 0, peakHold: 0, peakHoldT: 0,
+    silentSinceFrame: null,
+    vad: null, vadProb: 0, vadSpeech: false,
+    wakeRec: null, wakeOpen: false, wakeOpenedAt: 0,
+    capturedDuringGate: 0,
+    trial: 'idle', // 'wake' | 'other' | 'idle'
+    score: 0, trials: 0, expected: 0,
+  };
+
+  // ---------- Device list ----------
+  async function refreshDevices(selectedId) {
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const inputs = devices.filter(d => d.kind === 'audioinput');
+      ui.device.innerHTML = '';
+      const auto = document.createElement('option');
+      auto.value = ''; auto.textContent = 'System default';
+      ui.device.appendChild(auto);
+      for (const d of inputs) {
+        const opt = document.createElement('option');
+        opt.value = d.deviceId;
+        opt.textContent = d.label || `Input (${d.deviceId.slice(0,6)}…)`;
+        if (d.deviceId === selectedId) opt.selected = true;
+        ui.device.appendChild(opt);
+      }
+    } catch (e) { log('enumerateDevices failed: ' + e.message); }
+  }
+  refreshDevices();
+  navigator.mediaDevices?.addEventListener?.('devicechange', () => refreshDevices(ui.device.value));
+
+  // ---------- Capture ----------
+  async function start() {
+    if (state.ac) return;
+    ui.start.disabled = true; ui.stop.disabled = false;
+    ui.status.textContent = 'Starting…';
+    setBanner(ui.bannerCtx, '', ''); setBanner(ui.bannerSil, '', '');
+
+    // Constraints — when "raw" is on we disable AEC / NS / AGC so a quiet or
+    // Bluetooth line is not silenced by the browser's processing chain. AGC
+    // on a low-SNR Bluetooth mic is the most common cause of RMS == 0.
+    const raw = ui.raw.checked;
+    const constraints = {
+      audio: {
+        deviceId: ui.device.value ? { exact: ui.device.value } : undefined,
+        echoCancellation: !raw,
+        noiseSuppression: !raw,
+        autoGainControl:  !raw,
+        channelCount: 1,
+      },
+      video: false,
+    };
+
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia(constraints);
+    } catch (e) {
+      ui.status.textContent = 'Permission denied';
+      setBanner(ui.bannerCtx, 'error', `getUserMedia failed: <b>${e.name}</b> — ${e.message}`);
+      log('getUserMedia error: ' + e.name + ' ' + e.message);
+      ui.start.disabled = false; ui.stop.disabled = true;
+      return;
+    }
+    state.stream = stream;
+    await refreshDevices(ui.device.value);
+
+    const track = stream.getAudioTracks()[0];
+    const settings = track.getSettings ? track.getSettings() : {};
+    ui.input.textContent = track.label || 'Unknown';
+    log(`Track: ${track.label}`);
+    log(`Settings: ${JSON.stringify(settings)}`);
+
+    // AudioContext — let the browser pick its native rate, then resample to
+    // 16 kHz for VAD/wake. Forcing a sampleRate the device can't produce is
+    // another source of silent buffers.
+    const ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+    state.ac = ac;
+    state.sampleRate = ac.sampleRate;
+    log(`AudioContext: state=${ac.state}, sampleRate=${ac.sampleRate}`);
+
+    if (ac.state === 'suspended') {
+      try { await ac.resume(); } catch (_) {}
+      log(`After resume: state=${ac.state}`);
+    }
+    if (ac.state !== 'running') {
+      setBanner(ui.bannerCtx, 'warn',
+        `AudioContext is <b>${ac.state}</b>. Click anywhere on the page to resume — browsers require a user gesture.`);
+    }
+
+    const source = ac.createMediaStreamSource(stream);
+    state.source = source;
+
+    // Analyser — used purely for the visual bar / ring.
+    const analyser = ac.createAnalyser();
+    analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.6;
+    state.analyser = analyser;
+    source.connect(analyser);
+
+    // Worklet for raw PCM → RMS, then resample to 16 kHz and feed VAD/Vosk.
+    await ac.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET_SRC], { type: 'application/javascript' })));
+    const node = new AudioWorkletNode(ac, 'pluto-capture', { numberOfInputs: 1, numberOfOutputs: 0, channelCount: 1 });
+    state.worklet = node;
+    node.port.onmessage = onWorkletMessage;
+    source.connect(node);
+
+    state.frames = 0; state.silentSinceFrame = 0;
+    ui.status.textContent = 'Microphone live';
+
+    // Kick off VAD + Vosk in parallel. Both are best-effort: if a CDN is
+    // unreachable we still surface raw RMS, which is the diagnostic the user
+    // actually needs.
+    initVAD().catch(e => log('VAD init failed: ' + e.message));
+    initWake().catch(e => log('Wake-word init failed: ' + e.message));
+
+    // Repaint loop for the level meter.
+    requestAnimationFrame(paintLevel);
+  }
+
+  function stop() {
+    ui.start.disabled = false; ui.stop.disabled = true;
+    ui.status.textContent = 'Stopped';
+    if (state.stream) state.stream.getTracks().forEach(t => t.stop());
+    if (state.worklet) try { state.worklet.disconnect(); } catch (_) {}
+    if (state.source)  try { state.source.disconnect(); }  catch (_) {}
+    if (state.ac)      try { state.ac.close(); }           catch (_) {}
+    if (state.wakeRec) try { state.wakeRec.remove(); }     catch (_) {}
+    state.ac = state.stream = state.source = state.worklet = state.analyser = null;
+    state.wakeRec = null; state.vad = null;
+    state.frames = 0; state.rms = 0; state.peak = 0; state.peakHold = 0;
+    ui.frames.textContent = '0'; ui.rms.textContent = '0.0000';
+    ui.bar.style.right = '100%'; ui.peak.style.left = '0%';
+  }
+
+  // ---------- Worklet source (inlined as a Blob) ----------
+  // Posts back blocks of Float32 mono samples plus per-block RMS/peak so the
+  // main thread can read accurate level even when the analyser is suspended.
+  const WORKLET_SRC = `
+    class PlutoCapture extends AudioWorkletProcessor {
+      constructor() {
+        super();
+        this._buf = new Float32Array(0);
+      }
+      process(inputs) {
+        const ch = inputs[0] && inputs[0][0];
+        if (!ch) return true;
+        // Compute level on the raw block.
+        let sum = 0, peak = 0;
+        for (let i = 0; i < ch.length; i++) {
+          const s = ch[i];
+          sum += s * s;
+          const a = s < 0 ? -s : s;
+          if (a > peak) peak = a;
+        }
+        const rms = Math.sqrt(sum / ch.length);
+        // Coalesce into ~30 ms blocks before posting (cheaper messaging).
+        const merged = new Float32Array(this._buf.length + ch.length);
+        merged.set(this._buf, 0); merged.set(ch, this._buf.length);
+        this._buf = merged;
+        const TARGET = Math.floor(sampleRate * 0.03);
+        if (this._buf.length >= TARGET) {
+          this.port.postMessage({ pcm: this._buf, rms, peak, sr: sampleRate }, [this._buf.buffer]);
+          this._buf = new Float32Array(0);
+        }
+        return true;
+      }
+    }
+    registerProcessor('pluto-capture', PlutoCapture);
+  `;
+
+  // ---------- Worklet → main message handler ----------
+  // Resampler state for 16 kHz output (linear; good enough for Silero/Vosk).
+  let rsLeftover = 0;
+  function resampleTo16k(input, srIn) {
+    const ratio = srIn / 16000;
+    const outLen = Math.floor((input.length - rsLeftover) / ratio);
+    const out = new Float32Array(outLen);
+    for (let i = 0; i < outLen; i++) {
+      const src = rsLeftover + i * ratio;
+      const i0 = Math.floor(src);
+      const frac = src - i0;
+      const a = input[i0] || 0, b = input[i0 + 1] || a;
+      out[i] = a + (b - a) * frac;
+    }
+    rsLeftover = (rsLeftover + outLen * ratio) - input.length;
+    if (rsLeftover < 0) rsLeftover = 0;
+    return out;
+  }
+
+  // 30 ms ring buffer at 16 kHz → 480-sample frames for Silero VAD.
+  let vadAccum = new Float32Array(0);
+  function onWorkletMessage(e) {
+    const { pcm, rms, peak, sr } = e.data;
+    state.frames++;
+    state.rms = rms;
+    if (peak > state.peak) state.peak = peak;
+    if (peak > state.peakHold) { state.peakHold = peak; state.peakHoldT = performance.now(); }
+
+    // Diagnostic: if peak stays under 0.0005 for >2 s while frames flow, the
+    // mic is delivering silence — surface the likely cause.
+    if (peak > 0.0005) state.silentSinceFrame = state.frames;
+    const silentFrames = state.frames - (state.silentSinceFrame || 0);
+    if (silentFrames > 60) showSilenceDiagnostic();
+    else setBanner(ui.bannerSil, '', '');
+
+    // Resample → 16 kHz mono, accumulate to 480-sample frames for VAD.
+    const r16 = resampleTo16k(pcm, sr);
+    const merged = new Float32Array(vadAccum.length + r16.length);
+    merged.set(vadAccum, 0); merged.set(r16, vadAccum.length);
+    vadAccum = merged;
+    while (vadAccum.length >= 480) {
+      const frame = vadAccum.subarray(0, 480);
+      vadAccum = vadAccum.slice(480);
+      runVADFrame(frame);
+    }
+
+    // Feed wake recognizer with the full resampled block.
+    if (state.wakeRec && r16.length) {
+      try { state.wakeRec.acceptWaveformFloat(r16, 16000); } catch (_) {}
+    }
+
+    // If wake gate is open, count samples for the "Captured samples" log.
+    if (state.wakeOpen) state.capturedDuringGate += r16.length;
+  }
+
+  function showSilenceDiagnostic() {
+    const label = (ui.input.textContent || '').toLowerCase();
+    const isBluetooth = /bluetooth|\bbt\b|airpods|headset/.test(label);
+    let html = `Microphone is delivering <b>silent buffers</b> (peak ≈ 0). Frames are flowing, but every sample is zero.`;
+    html += `<ul style="margin-top:8px; padding-left:18px; opacity:0.9;">`;
+    if (isBluetooth) {
+      html += `<li><b>Most likely:</b> the headset is in <b>A2DP</b> profile (output-only). Force <b>Hands-Free / HFP</b> in your OS Bluetooth settings, or pick the wired/built-in mic from the dropdown above.</li>`;
+    }
+    html += `<li>Try unchecking <b>Raw mic</b> off and on — disables AEC/NS/AGC, which can mute a quiet line.</li>`;
+    html += `<li>Pick a different device in the dropdown (the system default may be a virtual loopback like "Stereo Mix").</li>`;
+    html += `<li>Check OS-level mic mute switches and per-app permissions.</li>`;
+    html += `</ul>`;
+    setBanner(ui.bannerSil, 'warn', html);
+  }
+
+  // ---------- VAD (Silero via @ricky0123/vad-web) ----------
+  // We don't use the high-level MicVAD because we want to feed it our own
+  // resampled stream — that's what was probably wrong in the original code:
+  // running VAD against an empty/zero buffer always returns the same value,
+  // which is why the screenshot shows "Speech detected" with prob 0.0000.
+  async function initVAD() {
+    ui.vad.textContent = 'Loading…';
+    const mod = await import('https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.19/+esm');
+    // Configure ORT to load wasm from the CDN as well.
+    if (mod.utils?.assetsPath) mod.utils.assetsPath('https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.19/dist/');
+    const ort = await import('https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.1/+esm');
+    ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.1/dist/';
+    const modelUrl = 'https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.19/dist/silero_vad.onnx';
+    const session = await ort.InferenceSession.create(modelUrl, { executionProviders: ['wasm'] });
+    state.vad = {
+      session,
+      h: new ort.Tensor('float32', new Float32Array(2 * 1 * 64), [2, 1, 64]),
+      c: new ort.Tensor('float32', new Float32Array(2 * 1 * 64), [2, 1, 64]),
+      sr: new ort.Tensor('int64', BigInt64Array.from([16000n])),
+      ort,
+    };
+    ui.vad.textContent = 'Idle';
+    log('Silero VAD loaded');
+  }
+
+  let vadInflight = false;
+  async function runVADFrame(frame) {
+    if (!state.vad || vadInflight) return;
+    vadInflight = true;
+    try {
+      const v = state.vad;
+      const input = new v.ort.Tensor('float32', frame, [1, frame.length]);
+      const out = await v.session.run({ input, sr: v.sr, h: v.h, c: v.c });
+      v.h = out.hn; v.c = out.cn;
+      const prob = out.output.data[0];
+      state.vadProb = prob;
+      ui.prob.textContent = prob.toFixed(4);
+      const speech = prob > 0.5;
+      if (speech !== state.vadSpeech) {
+        state.vadSpeech = speech;
+        ui.vad.textContent = speech ? 'Speech detected' : 'Silence';
+        if (speech) onVADStart(); else onVADEnd();
+      }
+    } catch (e) {
+      log('VAD frame error: ' + e.message);
+    } finally {
+      vadInflight = false;
+    }
+  }
+
+  function onVADStart() {
+    if (!state.wakeOpen) {
+      state.wakeOpen = true;
+      state.wakeOpenedAt = performance.now();
+      state.capturedDuringGate = 0;
+      log('VAD speech detected. Wake gate opened.');
+    }
+  }
+  function onVADEnd() {
+    if (state.wakeOpen) {
+      log(`VAD speech ended. Captured samples: ${state.capturedDuringGate}`);
+      // Close gate slightly after speech ends so trailing partial transcripts
+      // still count toward the wake match.
+      setTimeout(() => { state.wakeOpen = false; checkTrialOutcome(); }, 400);
+    }
+  }
+
+  // ---------- Wake word (Vosk) ----------
+  async function initWake() {
+    ui.wake.textContent = 'Loading model…';
+    let createModel;
+    try {
+      const m = await import('https://cdn.jsdelivr.net/npm/vosk-browser@0.0.8/+esm');
+      createModel = m.createModel;
+    } catch (e) {
+      ui.wake.textContent = 'Vosk unavailable';
+      log('vosk-browser load failed: ' + e.message);
+      return;
+    }
+    // Small English model — replace with a custom "hey pluto" graph for
+    // tighter matching once you have one. We just look for "pluto" in the
+    // partial transcript with a small phrase grammar to bias the recognizer.
+    const MODEL_URL = 'https://ccoreilly.github.io/vosk-browser/models/vosk-model-small-en-us-0.15.tar.gz';
+    let model;
+    try {
+      model = await createModel(MODEL_URL);
+    } catch (e) {
+      ui.wake.textContent = 'Model fetch failed';
+      log('Vosk model fetch failed: ' + e.message);
+      return;
+    }
+    const grammar = JSON.stringify(['hey pluto', 'pluto', '[unk]']);
+    const rec = new model.KaldiRecognizer(16000, grammar);
+    rec.setWords(true);
+    rec.on('partialresult', (msg) => onWakeText(msg.result.partial || '', false));
+    rec.on('result',         (msg) => onWakeText(msg.result.text    || '', true));
+    state.wakeRec = rec;
+    ui.wake.textContent = 'Awaiting "hey pluto"';
+    log('Vosk wake-word recognizer ready');
+  }
+
+  function onWakeText(text, final) {
+    if (!text) return;
+    const t = text.toLowerCase();
+    const hit = /\bhey\s+pluto\b/.test(t) || /\bpluto\b/.test(t);
+    if (hit) {
+      // Wake gate must be open (i.e. VAD says someone is actually speaking)
+      // before we accept a wake. This is what filters out the "VAD misfire
+      // ignored" cases — a Vosk hallucination during silence is dropped.
+      if (!state.wakeOpen && (performance.now() - state.wakeOpenedAt) > 1500) {
+        log('Wake match ignored (no active VAD gate): ' + t);
+        return;
+      }
+      ui.wake.textContent = `Heard: ${t}`;
+      log(`WAKE: "${t}" (${final ? 'final' : 'partial'})`);
+      state.lastWakeAt = performance.now();
+    } else if (final) {
+      log(`Heard non-wake speech: "${t}"`);
+      state.lastNonWakeAt = performance.now();
+    }
+  }
+
+  function checkTrialOutcome() {
+    if (state.trial === 'idle') return;
+    const recentlyWaked = state.lastWakeAt && (performance.now() - state.lastWakeAt) < 2500;
+    if (state.trial === 'wake') {
+      if (recentlyWaked) { state.score++; log('Trial PASS: wake detected.'); }
+      else                 { log('Trial FAIL: expected wake, got none.'); }
+    } else if (state.trial === 'other') {
+      if (recentlyWaked)  { log('Trial FAIL: false-positive wake on other speech.'); }
+      else                { state.score++; log('Trial PASS: no false wake.'); }
+    }
+    state.trials++;
+    state.trial = 'idle';
+    ui.score.textContent = `${state.score} / ${state.trials}`;
+  }
+
+  // ---------- Trial buttons ----------
+  ui.trialWake.addEventListener('click',  () => { state.trial = 'wake';  log('Trial armed: say "hey pluto".'); });
+  ui.trialOther.addEventListener('click', () => { state.trial = 'other'; log('Trial armed: say something else.'); });
+  ui.trialReset.addEventListener('click', () => {
+    state.trial = 'idle'; state.score = 0; state.trials = 0;
+    ui.score.textContent = '0 / 0'; log('Trials reset.');
+  });
+
+  // ---------- Level paint ----------
+  function paintLevel(t) {
+    if (state.ac) {
+      const rms = state.rms || 0;
+      // Visual scaling: -60 dBFS → 0%, 0 dBFS → 100%.
+      const db = 20 * Math.log10(Math.max(rms, 1e-6));
+      const pct = Math.max(0, Math.min(1, (db + 60) / 60));
+      ui.bar.style.right = (100 - pct * 100) + '%';
+
+      // Peak hold: decay 6 dB/s.
+      const dt = (t - (state.peakPaintT || t)) / 1000;
+      state.peakPaintT = t;
+      if (state.peakHold > 0) state.peakHold = Math.max(0, state.peakHold - dt * 0.5);
+      const peakDb = 20 * Math.log10(Math.max(state.peakHold, 1e-6));
+      const peakPct = Math.max(0, Math.min(1, (peakDb + 60) / 60));
+      ui.peak.style.left = (peakPct * 100) + '%';
+
+      ui.frames.textContent = String(state.frames);
+      ui.rms.textContent    = rms.toFixed(4);
+      requestAnimationFrame(paintLevel);
+    }
+  }
+
+  // ---------- Wire buttons ----------
+  ui.start.addEventListener('click', start);
+  ui.stop.addEventListener('click',  stop);
+  ui.device.addEventListener('change', () => { if (state.ac) { stop(); start(); } });
+  ui.raw.addEventListener('change',    () => { if (state.ac) { stop(); start(); } });
+
+  // Resume context on first click anywhere — covers the "AudioContext suspended" case.
+  document.addEventListener('click', () => {
+    if (state.ac && state.ac.state === 'suspended') {
+      state.ac.resume().then(() => {
+        log('AudioContext resumed by user gesture.');
+        setBanner(ui.bannerCtx, '', '');
+      });
+    }
+  });
+</script>
+</body>
+</html>
